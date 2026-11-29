@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const repository = "https://github.com/qgmbek/motion-bits";
 const examples = [
-  { category: "Text", name: "Text Wave Reveal", slug: "text-wave-reveal", description: "Bring a line of type in with a wave of rotating letters." },
+  { category: "Text", name: "Split Reveal", slug: "split-reveal", description: "Reveal a line of type one letter at a time." },
   { category: "Buttons", name: "Liquid Fill Button", slug: "liquid-fill-button", description: "Fill a button from the point where the pointer enters." },
   { category: "Interfaces", name: "Spotlight Card", slug: "spotlight-card", description: "Move a light across a card in response to the pointer." },
   { category: "Backgrounds", name: "Ambient Bloom", slug: "ambient-bloom", description: "Add a soft wash of color behind a section or demo." },

@@ -1,55 +1,74 @@
 const code = `"use client";
 
-import { motion } from "framer-motion";
+import "./GradientBorder.css";
 
 export default function GradientBorder() {
   return (
-    <div
-      style={{
-        position: "relative",
-        width: "320px",
-        height: "200px",
-        borderRadius: "14px",
-        overflow: "hidden",
-        padding: "2px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <motion.div
-        animate={{ rotate: 360 }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-        style={{
-          position: "absolute",
-          width: "250%",
-          height: "250%",
-          background:
-            "conic-gradient(from 0deg, #ff0000, #ff0080, #ff00ff, #8000ff, #0000ff, #0080ff, #00ffff, #00ff80, #00ff00, #80ff00, #ffff00, #ff8000, #ff0000)",
-          filter: "blur(40px) brightness(1.2)",
-          opacity: 0.8,
-          zIndex: 0,
-        }}
-      />
-
-      <div
-        style={{
-          position: "relative",
-          zIndex: 1,
-          width: "100%",
-          height: "100%",
-          backgroundColor: "rgba(0,0,0, 1)",
-          borderRadius: "12px",
-          boxShadow: "inset 0 0 20px rgba(0,0,0,0.5)",
-        }}
-      ></div>
+    <div className="gradient-border-shell">
+      <span className="gradient-border-orbit" aria-hidden="true" />
+      <div className="gradient-border-surface" />
     </div>
   );
 }
 `;
 
 export default code;
+
+export const css = `.gradient-border-shell {
+  --gradient-border-radius: 1.5rem;
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 29rem);
+  min-height: 12rem;
+  aspect-ratio: 1.6;
+  overflow: hidden;
+  border-radius: var(--gradient-border-radius);
+  background: #151620;
+  box-shadow: 0 1.5rem 4rem -2.5rem rgb(0 0 0 / 80%);
+}
+
+.gradient-border-orbit {
+  position: absolute;
+  z-index: 0;
+  top: -150%;
+  left: -75%;
+  width: 250%;
+  height: 400%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #7457ff 0%,
+    #5368ff 12%,
+    #408eff 25%,
+    #36c7f2 38%,
+    #56e0d0 51%,
+    #8ce8c7 63%,
+    #75c5ff 75%,
+    #8581ff 87%,
+    #d477dc 95%,
+    #7457ff 100%
+  );
+  animation: gradient-border-orbit 8s linear infinite;
+  pointer-events: none;
+}
+
+.gradient-border-surface {
+  position: absolute;
+  z-index: 1;
+  inset: 2px;
+  border: 1px solid rgb(255 255 255 / 5%);
+  border-radius: calc(var(--gradient-border-radius) - 2px);
+  background: linear-gradient(145deg, #11121a 0%, #0d0e13 70%, #101116 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%);
+}
+
+@keyframes gradient-border-orbit {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-border-orbit {
+    animation: none;
+  }
+}
+`;

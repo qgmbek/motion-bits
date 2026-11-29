@@ -21,19 +21,15 @@ import PerLetterHover from "./text/PerLetterHover/PerLetterHover";
 import PerWordHover from "./text/PerWordHover/PerWordHover";
 import Severance from "./text/Severance/Severance";
 import BlueprintWireframe from "./text/BlueprintWireframe/BlueprintWireframe";
-import LedText from "./text/LedText/LedText";
 import DataStreamDecode from "./text/DataStreamDecode/DataStreamDecode";
 import ScanlineReveal from "./text/ScanlineReveal/ScanlineReveal";
 import DistortedText from "./text/DistortedText/DistortedText";
 import WordMorph from "./text/WordMorph/WordMorph";
 import Reveal from "./text/Reveal/Reveal";
-import PositonalReveal from "./text/PositionalReveal/PositionalReveal";
 import ClipPathReveal from "./text/ClipPathReveal/ClipPathReveal";
 import ShimmerText from "./text/ShimmerText/ShimmerText";
 import MagneticLetters from "./text/MagneticLetters/MagneticLetters";
-import NeonPulse from "./text/NeonPulse/NeonPulse";
 import LiquidFloat from "./text/LiquidFloat/LiquidFloat";
-import PixelDissolve from "./text/PixelDissolve/PixelDissolve";
 import CyberDecode from "./text/CyberDecode/CyberDecode";
 import ElasticBounce from "./text/ElasticBounce/ElasticBounce";
 import HologramFlicker from "./text/HologramFlicker/HologramFlicker";
@@ -43,42 +39,14 @@ import LiquidCursor from "./text/LiquidCursor/LiquidCursor";
 import ThreeDRotate from "./text/3DRotate/3DRotate";
 import CharacterOrbit from "./text/CharacterOrbit/CharacterOrbit";
 import ChromaticSeparation from "./text/ChromaticSeparation/ChromaticSeparation";
-import CursorDraw from "./text/CursorDraw/CursorDraw";
-import DeformField from "./text/DeformField/DeformField";
-import EchoTrail from "./text/EchoTrail/EchoTrail";
-import GlyphMorph from "./text/GlyphMorph/GlyphMorph";
 import InkBleed from "./text/InkBleed/InkBleed";
-import MagneticRepulsion from "./text/MagneticRepulsion/MagneticRepulsion";
-import PortalText from "./text/PortalText/PortalText";
 import RollingBaseline from "./text/RollingBaseline/RollingBaseline";
-import TextExplosion from "./text/TextExplosion/TextExplosion";
-import TextFold from "./text/TextFold/TextFold";
-import TextGravityFlip from "./text/TextGravityFlip/TextGravityFlip";
-import TextGravityWell from "./text/TextGravityWell/TextGravityWell";
-import TextMemoryType from "./text/TextMemoryType/TextMemoryType";
-import TextPortal from "./text/TextPortal/TextPortal";
-import TextSand from "./text/TextSand/TextSand";
-import TextStretch from "./text/TextStretch/TextStretch";
-import TextTumble from "./text/TextTumble/TextTumble";
 import TextTunnel from "./text/TextTunnel/TextTunnel";
 import TypographyShutter from "./text/TypographyShutter/TypographyShutter";
 import VerticalCascade from "./text/VerticalCascade/VerticalCascade";
 import PrismaticShift from "./text/PrismaticShift/PrismaticShift";
-import TextSquish from "./text/TextSquish/TextSquish";
-import RainbowFlow from "./text/RainbowFlow/RainbowFlow";
-import TextWaveReveal from "./text/TextWaveReveal/TextWaveReveal";
-import MagneticFlow from "./text/MagneticFlow/MagneticFlow";
-import TextBreath from "./text/TextBreath/TextBreath";
-import TextGlow from "./text/TextGlow/TextGlow";
-import TextBounce from "./text/TextBounce/TextBounce";
 import TextSlide from "./text/TextSlide/TextSlide";
-import TextSpin from "./text/TextSpin/TextSpin";
-import TextJitter from "./text/TextJitter/TextJitter";
-import TextPulse from "./text/TextPulse/TextPulse";
-import TextFloat from "./text/TextFloat/TextFloat";
-import TextScatter from "./text/TextScatter/TextScatter";
 import TextGlitch from "./text/TextGlitch/TextGlitch";
-import TextRevealWave from "./text/TextRevealWave/TextRevealWave";
 
 import blurTextCode from "./text/BlurText/BlurText.code";
 import perLetterBlurCode from "./text/PerLetterBlur/PerLetterBlur.code";
@@ -100,19 +68,15 @@ import perLetterHover from "./text/PerLetterHover/PerLetterHover.code";
 import perWordHover from "./text/PerWordHover/PerWordHover.code";
 import dataStreamDecodeCode from "./text/DataStreamDecode/DataStreamDecode.code";
 import blueprintWireframeCode from "./text/BlueprintWireframe/BlueprintWireframe.code";
-import ledTextCode from "./text/LedText/LedText.code";
 import scanlineRevealCode from "./text/ScanlineReveal/ScanlineReveal.code";
 import distortedTextCode from "./text/DistortedText/DistortedText.code";
 import wordMorphCode from "./text/WordMorph/WordMorph.code";
 import revealCode from "./text/Reveal/Reveal.code";
-import positionalRevealCode from "./text/PositionalReveal/PositionalReveal.code";
 import severanceCode from "./text/Severance/Severance.code";
 import clipPathRevealCode from "./text/ClipPathReveal/ClipPathReveal.code";
 import shimmerTextCode from "./text/ShimmerText/ShimmerText.code";
 import magneticLettersCode from "./text/MagneticLetters/MagneticLetters.code";
-import neonPulseCode from "./text/NeonPulse/NeonPulse.code";
 import liquidFloatCode from "./text/LiquidFloat/LiquidFloat.code";
-import pixelDissolveCode from "./text/PixelDissolve/PixelDissolve.code";
 import cyberDecodeCode from "./text/CyberDecode/CyberDecode.code";
 import elasticBounceCode from "./text/ElasticBounce/ElasticBounce.code";
 import hologramFlickerCode from "./text/HologramFlicker/HologramFlicker.code";
@@ -122,42 +86,14 @@ import liquidCursorCode from "./text/LiquidCursor/LiquidCursor.code";
 import threeDRotateCode from "./text/3DRotate/3DRotate.code";
 import characterOrbitCode from "./text/CharacterOrbit/CharacterOrbit.code";
 import chromaticSeparationCode from "./text/ChromaticSeparation/ChromaticSeparation.code";
-import cursorDrawCode from "./text/CursorDraw/CursorDraw.code";
-import deformFieldCode from "./text/DeformField/DeformField.code";
-import echoTrailCode from "./text/EchoTrail/EchoTrail.code";
-import glyphMorphCode from "./text/GlyphMorph/GlyphMorph.code";
 import inkBleedCode from "./text/InkBleed/InkBleed.code";
-import magneticRepulsionCode from "./text/MagneticRepulsion/MagneticRepulsion.code";
-import portalTextCode from "./text/PortalText/PortalText.code";
 import rollingBaselineCode from "./text/RollingBaseline/RollingBaseline.code";
-import textExplosionCode from "./text/TextExplosion/TextExplosion.code";
-import textFoldCode from "./text/TextFold/TextFold.code";
-import textGravityFlipCode from "./text/TextGravityFlip/TextGravityFlip.code";
-import textGravityWellCode from "./text/TextGravityWell/TextGravityWell.code";
-import textMemoryTypeCode from "./text/TextMemoryType/TextMemoryType.code";
-import textPortalCode from "./text/TextPortal/TextPortal.code";
-import textSandCode from "./text/TextSand/TextSand.code";
-import textStretchCode from "./text/TextStretch/TextStretch.code";
-import textTumbleCode from "./text/TextTumble/TextTumble.code";
 import textTunnelCode from "./text/TextTunnel/TextTunnel.code";
 import typographyShutterCode from "./text/TypographyShutter/TypographyShutter.code";
 import verticalCascadeCode from "./text/VerticalCascade/VerticalCascade.code";
 import prismaticShiftCode from "./text/PrismaticShift/PrismaticShift.code.js";
-import textSquishCode from "./text/TextSquish/TextSquish.code.js";
-import rainbowFlowCode from "./text/RainbowFlow/RainbowFlow.code.js";
-import textWaveRevealCode from "./text/TextWaveReveal/TextWaveReveal.code.js";
-import magneticFlowCode from "./text/MagneticFlow/MagneticFlow.code.js";
-import textBreathCode from "./text/TextBreath/TextBreath.code.js";
-import textGlowCode from "./text/TextGlow/TextGlow.code.js";
-import textBounceCode from "./text/TextBounce/TextBounce.code.js";
 import textSlideCode from "./text/TextSlide/TextSlide.code.js";
-import textSpinCode from "./text/TextSpin/TextSpin.code.js";
-import textJitterCode from "./text/TextJitter/TextJitter.code.js";
-import textPulseCode from "./text/TextPulse/TextPulse.code.js";
-import textFloatCode from "./text/TextFloat/TextFloat.code.js";
-import textScatterCode from "./text/TextScatter/TextScatter.code.js";
 import textGlitchCode from "./text/TextGlitch/TextGlitch.code.js";
-import textRevealWaveCode from "./text/TextRevealWave/TextRevealWave.code.js";
 
 import CodeGrid from "./components/CodeGrid/CodeGrid";
 import BorderShard from "./components/BorderShard/BorderShard";
@@ -171,32 +107,14 @@ import SpotlightCard from "./components/SpotlightCard/SpotlightCard";
 import FlipCard from "./components/FlipCard/FlipCard";
 import MarqueeStrip from "./components/MarqueeStrip/MarqueeStrip";
 import RippleSurface from "./components/RippleSurface/RippleSurface";
-import PulseRing from "./components/PulseRing/PulseRing";
 import FloatingLabel from "./components/FloatingLabel/FloatingLabel";
-import BottomSheet from "./components/BottomSheet/BottomSheet";
-import CircleTransition from "./components/CircleTransition/CircleTransition";
-import CommandPalette from "./components/CommandPalette/CommandPalette";
-import CursorOriginTransition from "./components/CursorOriginTransition/CursorOriginTransition";
-import CurtainTransition from "./components/CurtainTransition/CurtainTransition";
 import ExpandableCard from "./components/ExpandableCard/ExpandableCard";
 import FullscreenMenu from "./components/FullscreenMenu/FullscreenMenu";
 import HorizontalGallery from "./components/HorizontalGallery/HorizontalGallery";
-import ImageMaskReveal from "./components/ImageMaskReveal/ImageMaskReveal";
-import ImageParallax from "./components/ImageParallax/ImageParallax";
-import LiquidTransition from "./components/LiquidTransition/LiquidTransition";
-import MagneticCard from "./components/MagneticCard/MagneticCard";
-import MagneticNav from "./components/MagneticNav/MagneticNav";
-import MorphMenu from "./components/MorphMenu/MorphMenu";
 import PhysicsModal from "./components/PhysicsModal/PhysicsModal";
-import SharedElementCard from "./components/SharedElementCard/SharedElementCard";
 import SlidingIndicator from "./components/SlidingIndicator/SlidingIndicator";
-import StackSpread from "./components/StackSpread/StackSpread";
-import TiltCard from "./components/TiltCard/TiltCard";
-import VelocityImage from "./components/VelocityImage/VelocityImage";
-import VelocitySkew from "./components/VelocitySkew/VelocitySkew";
 import VideoHoverPreview from "./components/VideoHoverPreview/VideoHoverPreview";
 import AmbientBloom from "./components/AmbientBloom/AmbientBloom";
-import AuroraBackground from "./components/AuroraBackground/AuroraBackground";
 import HoverImageSwitchCard from "./components/HoverImageSwitchCard/HoverImageSwitchCard";
 
 import codegrid, {
@@ -205,7 +123,9 @@ import codegrid, {
 import borderShard, {
   css as borderShardCss,
 } from "./components/BorderShard/BorderShard.code";
-import gradientBorder from "./components/GradientBorder/GradientBorder.code";
+import gradientBorder, {
+  css as gradientBorderCss,
+} from "./components/GradientBorder/GradientBorder.code";
 import gradientCard, {
   css as gradientCardCss,
 } from "./components/GradientCard/GradientCard.code";
@@ -221,70 +141,36 @@ import spotlightCardCode from "./components/SpotlightCard/SpotlightCard.code";
 import flipCardCode from "./components/FlipCard/FlipCard.code";
 import marqueeStripCode from "./components/MarqueeStrip/MarqueeStrip.code";
 import rippleSurfaceCode from "./components/RippleSurface/RippleSurface.code";
-import pulseRingCode from "./components/PulseRing/PulseRing.code";
 import floatingLabelCode from "./components/FloatingLabel/FloatingLabel.code";
-import bottomSheetCode from "./components/BottomSheet/BottomSheet.code";
-import circleTransitionCode from "./components/CircleTransition/CircleTransition.code";
-import commandPaletteCode from "./components/CommandPalette/CommandPalette.code";
-import cursorOriginTransitionCode from "./components/CursorOriginTransition/CursorOriginTransition.code";
-import curtainTransitionCode from "./components/CurtainTransition/CurtainTransition.code";
 import expandableCardCode from "./components/ExpandableCard/ExpandableCard.code";
 import fullscreenMenuCode from "./components/FullscreenMenu/FullscreenMenu.code";
 import horizontalGalleryCode from "./components/HorizontalGallery/HorizontalGallery.code";
-import imageMaskRevealCode from "./components/ImageMaskReveal/ImageMaskReveal.code";
-import imageParallaxCode from "./components/ImageParallax/ImageParallax.code";
-import liquidTransitionCode from "./components/LiquidTransition/LiquidTransition.code";
-import magneticCardCode from "./components/MagneticCard/MagneticCard.code";
-import magneticNavCode from "./components/MagneticNav/MagneticNav.code";
-import morphMenuCode from "./components/MorphMenu/MorphMenu.code";
 import physicsModalCode from "./components/PhysicsModal/PhysicsModal.code";
-import sharedElementCardCode from "./components/SharedElementCard/SharedElementCard.code";
 import slidingIndicatorCode from "./components/SlidingIndicator/SlidingIndicator.code";
-import stackSpreadCode from "./components/StackSpread/StackSpread.code";
-import tiltCardCode from "./components/TiltCard/TiltCard.code";
-import velocityImageCode from "./components/VelocityImage/VelocityImage.code";
-import velocitySkewCode from "./components/VelocitySkew/VelocitySkew.code";
 import videoHoverPreviewCode from "./components/VideoHoverPreview/VideoHoverPreview.code";
 import ambientBloomCode from "./components/AmbientBloom/AmbientBloom.code";
-import auroraBackgroundCode, { css as auroraBackgroundCss } from "./components/AuroraBackground/AuroraBackground.code";
 import hoverImageSwitchCardCode, { css as hoverImageSwitchCardCss } from "./components/HoverImageSwitchCard/HoverImageSwitchCard.code";
 
 import BorderRevealButton from "./buttons/BorderRevealButton/BorderRevealButton";
 import PixelDissolveButton from "./buttons/PixelDissolveButton/PixelDissolveButton";
 import LiquidFillButton from "./buttons/LiquidFillButton/LiquidFillButton";
 import MagneticFieldButton from "./buttons/MagneticFieldButton/MagneticFieldButton";
-import GlitchHoverButton from "./buttons/GlitchHoverButton/GlitchHoverButton";
 import SplitExpandButton from "./buttons/SplitExpandButton/SplitExpandButton";
 import ParticleBurstButton from "./buttons/ParticleBurstButton/ParticleBurstButton";
-import NeonPulseButton from "./buttons/NeonPulseButton/NeonPulseButton";
 import GhostFillButton from "./buttons/GhostFillButton/GhostFillButton";
 import SlideArrowButton from "./buttons/SlideArrowButton/SlideArrowButton";
 import SuccessMorphButton from "./buttons/SuccessMorphButton/SuccessMorphButton";
-import ElasticPopButton from "./buttons/ElasticPopButton/ElasticPopButton";
-import RippleClickButton from "./buttons/RippleClickButton/RippleClickButton";
 import MorphShadeButton from "./buttons/MorphShadeButton/MorphShadeButton";
-import TwistButton from "./buttons/TwistButton/TwistButton";
-import ScaleSweepButton from "./buttons/ScaleSweepButton/ScaleSweepButton";
-import PressGlowButton from "./buttons/PressGlowButton/PressGlowButton";
-import SlideFillButton from "./buttons/SlideFillButton/SlideFillButton";
 import borderRevealButtonCode from "./buttons/BorderRevealButton/BorderRevealButton.code";
 import pixelDissolveButtonCode from "./buttons/PixelDissolveButton/PixelDissolveButton.code";
 import liquidFillButtonCode from "./buttons/LiquidFillButton/LiquidFillButton.code";
 import magneticFieldButtonCode from "./buttons/MagneticFieldButton/MagneticFieldButton.code";
-import glitchHoverButtonCode from "./buttons/GlitchHoverButton/GlitchHoverButton.code";
 import splitExpandButtonCode from "./buttons/SplitExpandButton/SplitExpandButton.code";
 import particleBurstButtonCode from "./buttons/ParticleBurstButton/ParticleBurstButton.code";
-import neonPulseButtonCode from "./buttons/NeonPulseButton/NeonPulseButton.code";
 import ghostFillButtonCode from "./buttons/GhostFillButton/GhostFillButton.code";
 import slideArrowButtonCode from "./buttons/SlideArrowButton/SlideArrowButton.code";
 import successMorphButtonCode from "./buttons/SuccessMorphButton/SuccessMorphButton.code";
-import elasticPopButtonCode from "./buttons/ElasticPopButton/ElasticPopButton.code";
-import rippleClickButtonCode from "./buttons/RippleClickButton/RippleClickButton.code";
 import morphShadeButtonCode from "./buttons/MorphShadeButton/MorphShadeButton.code.js";
-import twistButtonCode from "./buttons/TwistButton/TwistButton.code.js";
-import scaleSweepButtonCode from "./buttons/ScaleSweepButton/ScaleSweepButton.code.js";
-import pressGlowButtonCode from "./buttons/PressGlowButton/PressGlowButton.code.js";
-import slideFillButtonCode from "./buttons/SlideFillButton/SlideFillButton.code.js";
 
 export type AnimationEntry = {
   name: string;
@@ -363,11 +249,6 @@ export const ANIMATIONS = {
         component: BlueprintWireframe,
         code: blueprintWireframeCode,
       },
-      "led-text": {
-        name: "Led Text",
-        component: LedText,
-        code: ledTextCode,
-      },
       "scanline-reveal": {
         name: "Scanline Reveal",
         component: ScanlineReveal,
@@ -428,11 +309,6 @@ export const ANIMATIONS = {
         component: Reveal,
         code: revealCode,
       },
-      "positional-reveal": {
-        name: "Positional Reveal",
-        component: PositonalReveal,
-        code: positionalRevealCode,
-      },
       "clip-path-reveal": {
         name: "Clip Path Reveal",
         component: ClipPathReveal,
@@ -448,20 +324,10 @@ export const ANIMATIONS = {
         component: MagneticLetters,
         code: magneticLettersCode,
       },
-      "neon-pulse": {
-        name: "Neon Pulse",
-        component: NeonPulse,
-        code: neonPulseCode,
-      },
       "liquid-float": {
         name: "Liquid Float",
         component: LiquidFloat,
         code: liquidFloatCode,
-      },
-      "pixel-dissolve": {
-        name: "Pixel Dissolve",
-        component: PixelDissolve,
-        code: pixelDissolveCode,
       },
       "cyber-decode": {
         name: "Cyber Decode",
@@ -508,90 +374,15 @@ export const ANIMATIONS = {
         component: ChromaticSeparation,
         code: chromaticSeparationCode,
       },
-      "cursor-draw": {
-        name: "Cursor Draw",
-        component: CursorDraw,
-        code: cursorDrawCode,
-      },
-      "deform-field": {
-        name: "Deform Field",
-        component: DeformField,
-        code: deformFieldCode,
-      },
-      "echo-trail": {
-        name: "Echo Trail",
-        component: EchoTrail,
-        code: echoTrailCode,
-      },
-      "glyph-morph": {
-        name: "Glyph Morph",
-        component: GlyphMorph,
-        code: glyphMorphCode,
-      },
       "ink-bleed": {
         name: "Ink Bleed",
         component: InkBleed,
         code: inkBleedCode,
       },
-      "magnetic-repulsion": {
-        name: "Magnetic Repulsion",
-        component: MagneticRepulsion,
-        code: magneticRepulsionCode,
-      },
-      "portal-text": {
-        name: "Portal Text",
-        component: PortalText,
-        code: portalTextCode,
-      },
       "rolling-baseline": {
         name: "Rolling Baseline",
         component: RollingBaseline,
         code: rollingBaselineCode,
-      },
-      "text-explosion": {
-        name: "Text Explosion",
-        component: TextExplosion,
-        code: textExplosionCode,
-      },
-      "text-fold": {
-        name: "Text Fold",
-        component: TextFold,
-        code: textFoldCode,
-      },
-      "text-gravity-flip": {
-        name: "Text Gravity Flip",
-        component: TextGravityFlip,
-        code: textGravityFlipCode,
-      },
-      "text-gravity-well": {
-        name: "Text Gravity Well",
-        component: TextGravityWell,
-        code: textGravityWellCode,
-      },
-      "text-memory-type": {
-        name: "Text Memory Type",
-        component: TextMemoryType,
-        code: textMemoryTypeCode,
-      },
-      "text-portal": {
-        name: "Text Portal",
-        component: TextPortal,
-        code: textPortalCode,
-      },
-      "text-sand": {
-        name: "Text Sand",
-        component: TextSand,
-        code: textSandCode,
-      },
-      "text-stretch": {
-        name: "Text Stretch",
-        component: TextStretch,
-        code: textStretchCode,
-      },
-      "text-tumble": {
-        name: "Text Tumble",
-        component: TextTumble,
-        code: textTumbleCode,
       },
       "text-tunnel": {
         name: "Text Tunnel",
@@ -613,80 +404,15 @@ export const ANIMATIONS = {
         component: PrismaticShift,
         code: prismaticShiftCode,
       },
-      "text-squish": {
-        name: "Text Squish",
-        component: TextSquish,
-        code: textSquishCode,
-      },
-      "rainbow-flow": {
-        name: "Rainbow Flow",
-        component: RainbowFlow,
-        code: rainbowFlowCode,
-      },
-      "text-wave-reveal": {
-        name: "Text Wave Reveal",
-        component: TextWaveReveal,
-        code: textWaveRevealCode,
-      },
-      "magnetic-flow": {
-        name: "Magnetic Flow",
-        component: MagneticFlow,
-        code: magneticFlowCode,
-      },
-      "text-breath": {
-        name: "Text Breath",
-        component: TextBreath,
-        code: textBreathCode,
-      },
-      "text-glow": {
-        name: "Text Glow",
-        component: TextGlow,
-        code: textGlowCode,
-      },
-      "text-bounce": {
-        name: "Text Bounce",
-        component: TextBounce,
-        code: textBounceCode,
-      },
       "text-slide": {
         name: "Text Slide",
         component: TextSlide,
         code: textSlideCode,
       },
-      "text-spin": {
-        name: "Text Spin",
-        component: TextSpin,
-        code: textSpinCode,
-      },
-      "text-jitter": {
-        name: "Text Jitter",
-        component: TextJitter,
-        code: textJitterCode,
-      },
-      "text-pulse": {
-        name: "Text Pulse",
-        component: TextPulse,
-        code: textPulseCode,
-      },
-      "text-float": {
-        name: "Text Float",
-        component: TextFloat,
-        code: textFloatCode,
-      },
-      "text-scatter": {
-        name: "Text Scatter",
-        component: TextScatter,
-        code: textScatterCode,
-      },
       "text-glitch": {
         name: "Text Glitch",
         component: TextGlitch,
         code: textGlitchCode,
-      },
-      "text-reveal-wave": {
-        name: "Text Reveal Wave",
-        component: TextRevealWave,
-        code: textRevealWaveCode,
       },
     },
   },
@@ -710,6 +436,7 @@ export const ANIMATIONS = {
         name: "Gradient Border",
         component: GradientBorder,
         code: gradientBorder,
+        css: gradientBorderCss,
       },
       "gradient-card": {
         name: "Gradient Card",
@@ -759,40 +486,10 @@ export const ANIMATIONS = {
         component: RippleSurface,
         code: rippleSurfaceCode,
       },
-      "pulse-ring": {
-        name: "Pulse Ring",
-        component: PulseRing,
-        code: pulseRingCode,
-      },
       "floating-label": {
         name: "Floating Label",
         component: FloatingLabel,
         code: floatingLabelCode,
-      },
-      "bottom-sheet": {
-        name: "Bottom Sheet",
-        component: BottomSheet,
-        code: bottomSheetCode,
-      },
-      "circle-transition": {
-        name: "Circle Transition",
-        component: CircleTransition,
-        code: circleTransitionCode,
-      },
-      "command-palette": {
-        name: "Command Palette",
-        component: CommandPalette,
-        code: commandPaletteCode,
-      },
-      "cursor-origin-transition": {
-        name: "Cursor Origin Transition",
-        component: CursorOriginTransition,
-        code: cursorOriginTransitionCode,
-      },
-      "curtain-transition": {
-        name: "Curtain Transition",
-        component: CurtainTransition,
-        code: curtainTransitionCode,
       },
       "expandable-card": {
         name: "Expandable Card",
@@ -809,70 +506,15 @@ export const ANIMATIONS = {
         component: HorizontalGallery,
         code: horizontalGalleryCode,
       },
-      "image-mask-reveal": {
-        name: "Image Mask Reveal",
-        component: ImageMaskReveal,
-        code: imageMaskRevealCode,
-      },
-      "image-parallax": {
-        name: "Image Parallax",
-        component: ImageParallax,
-        code: imageParallaxCode,
-      },
-      "liquid-transition": {
-        name: "Liquid Transition",
-        component: LiquidTransition,
-        code: liquidTransitionCode,
-      },
-      "magnetic-card": {
-        name: "Magnetic Card",
-        component: MagneticCard,
-        code: magneticCardCode,
-      },
-      "magnetic-nav": {
-        name: "Magnetic Nav",
-        component: MagneticNav,
-        code: magneticNavCode,
-      },
-      "morph-menu": {
-        name: "Morph Menu",
-        component: MorphMenu,
-        code: morphMenuCode,
-      },
       "physics-modal": {
         name: "Physics Modal",
         component: PhysicsModal,
         code: physicsModalCode,
       },
-      "shared-element-card": {
-        name: "Shared Element Card",
-        component: SharedElementCard,
-        code: sharedElementCardCode,
-      },
       "sliding-indicator": {
         name: "Sliding Indicator",
         component: SlidingIndicator,
         code: slidingIndicatorCode,
-      },
-      "stack-spread": {
-        name: "Stack Spread",
-        component: StackSpread,
-        code: stackSpreadCode,
-      },
-      "tilt-card": {
-        name: "Tilt Card",
-        component: TiltCard,
-        code: tiltCardCode,
-      },
-      "velocity-image": {
-        name: "Velocity Image",
-        component: VelocityImage,
-        code: velocityImageCode,
-      },
-      "velocity-skew": {
-        name: "Velocity Skew",
-        component: VelocitySkew,
-        code: velocitySkewCode,
       },
       "video-hover-preview": {
         name: "Video Hover Preview",
@@ -883,12 +525,6 @@ export const ANIMATIONS = {
         name: "Ambient Bloom",
         component: AmbientBloom,
         code: ambientBloomCode,
-      },
-      "aurora-background": {
-        name: "Aurora Background",
-        component: AuroraBackground,
-        code: auroraBackgroundCode,
-        css: auroraBackgroundCss,
       },
       "hover-image-switch-card": {
         name: "Hover Image Switch Card",
@@ -922,11 +558,6 @@ export const ANIMATIONS = {
         component: MagneticFieldButton,
         code: magneticFieldButtonCode,
       },
-      "glitch-hover-button": {
-        name: "Glitch Hover Button",
-        component: GlitchHoverButton,
-        code: glitchHoverButtonCode,
-      },
       "split-expand-button": {
         name: "Split Expand Button",
         component: SplitExpandButton,
@@ -936,11 +567,6 @@ export const ANIMATIONS = {
         name: "Particle Burst Button",
         component: ParticleBurstButton,
         code: particleBurstButtonCode,
-      },
-      "neon-pulse-button": {
-        name: "Neon Pulse Button",
-        component: NeonPulseButton,
-        code: neonPulseButtonCode,
       },
       "ghost-fill-button": {
         name: "Ghost Fill Button",
@@ -957,40 +583,10 @@ export const ANIMATIONS = {
         component: SuccessMorphButton,
         code: successMorphButtonCode,
       },
-      "elastic-pop-button": {
-        name: "Elastic Pop Button",
-        component: ElasticPopButton,
-        code: elasticPopButtonCode,
-      },
-      "ripple-click-button": {
-        name: "Ripple Click Button",
-        component: RippleClickButton,
-        code: rippleClickButtonCode,
-      },
       "morph-shade-button": {
         name: "Morph Shade Button",
         component: MorphShadeButton,
         code: morphShadeButtonCode,
-      },
-      "twist-button": {
-        name: "Twist Button",
-        component: TwistButton,
-        code: twistButtonCode,
-      },
-      "scale-sweep-button": {
-        name: "Scale Sweep Button",
-        component: ScaleSweepButton,
-        code: scaleSweepButtonCode,
-      },
-      "press-glow-button": {
-        name: "Press Glow Button",
-        component: PressGlowButton,
-        code: pressGlowButtonCode,
-      },
-      "slide-fill-button": {
-        name: "Slide Fill Button",
-        component: SlideFillButton,
-        code: slideFillButtonCode,
       },
     },
   },

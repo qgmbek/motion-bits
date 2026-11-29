@@ -1,14 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { ANIMATIONS_BY_ID, type AnimationSlug } from "../../animations/registry";
-import CursorOriginTransition from "../../animations/components/CursorOriginTransition/CursorOriginTransition";
 import HorizontalGallery from "../../animations/components/HorizontalGallery/HorizontalGallery";
-import ImageMaskReveal from "../../animations/components/ImageMaskReveal/ImageMaskReveal";
-import ImageParallax from "../../animations/components/ImageParallax/ImageParallax";
-import VelocityImage from "../../animations/components/VelocityImage/VelocityImage";
 import VideoHoverPreview from "../../animations/components/VideoHoverPreview/VideoHoverPreview";
 import styles from "../collections.module.css";
 
-const sampleImage = "https://images.unsplash.com/photo-1515266591878-f93e32bc5937?auto=format&fit=crop&w=1000&q=80";
 const sampleVideo = "https://mdn.github.io/shared-assets/videos/flower.mp4";
 
 export default function DemoStage({ slug, replayKey }: { slug: AnimationSlug; replayKey: number }) {
@@ -34,11 +29,7 @@ export default function DemoStage({ slug, replayKey }: { slug: AnimationSlug; re
 
   function renderDemo() {
     switch (slug) {
-      case "cursor-origin-transition": return <CursorOriginTransition viewport={stage} />;
       case "horizontal-gallery": return <HorizontalGallery scrollContainer={gallery} />;
-      case "image-mask-reveal": return <ImageMaskReveal src={sampleImage} alt="Sample photograph" />;
-      case "image-parallax": return <ImageParallax src={sampleImage} alt="Sample photograph" />;
-      case "velocity-image": return <VelocityImage src={sampleImage} alt="Sample photograph" />;
       case "video-hover-preview": return <VideoHoverPreview src={sampleVideo} poster="https://mdn.github.io/shared-assets/images/examples/flowers.jpg" />;
       default: return <Demo />;
     }
