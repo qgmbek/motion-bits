@@ -142,11 +142,11 @@ import flipCardCode from "./components/FlipCard/FlipCard.code";
 import marqueeStripCode from "./components/MarqueeStrip/MarqueeStrip.code";
 import rippleSurfaceCode from "./components/RippleSurface/RippleSurface.code";
 import floatingLabelCode from "./components/FloatingLabel/FloatingLabel.code";
-import expandableCardCode from "./components/ExpandableCard/ExpandableCard.code";
-import fullscreenMenuCode from "./components/FullscreenMenu/FullscreenMenu.code";
-import horizontalGalleryCode from "./components/HorizontalGallery/HorizontalGallery.code";
-import physicsModalCode from "./components/PhysicsModal/PhysicsModal.code";
-import slidingIndicatorCode from "./components/SlidingIndicator/SlidingIndicator.code";
+import expandableCardCode, { css as expandableCardCss } from "./components/ExpandableCard/ExpandableCard.code";
+import fullscreenMenuCode, { css as fullscreenMenuCss } from "./components/FullscreenMenu/FullscreenMenu.code";
+import horizontalGalleryCode, { css as horizontalGalleryCss } from "./components/HorizontalGallery/HorizontalGallery.code";
+import physicsModalCode, { css as physicsModalCss } from "./components/PhysicsModal/PhysicsModal.code";
+import slidingIndicatorCode, { css as slidingIndicatorCss } from "./components/SlidingIndicator/SlidingIndicator.code";
 import videoHoverPreviewCode from "./components/VideoHoverPreview/VideoHoverPreview.code";
 import ambientBloomCode from "./components/AmbientBloom/AmbientBloom.code";
 import hoverImageSwitchCardCode, { css as hoverImageSwitchCardCss } from "./components/HoverImageSwitchCard/HoverImageSwitchCard.code";
@@ -495,26 +495,31 @@ export const ANIMATIONS = {
         name: "Expandable Card",
         component: ExpandableCard,
         code: expandableCardCode,
+        css: expandableCardCss,
       },
       "fullscreen-menu": {
         name: "Fullscreen Menu",
         component: FullscreenMenu,
         code: fullscreenMenuCode,
+        css: fullscreenMenuCss,
       },
       "horizontal-gallery": {
         name: "Horizontal Gallery",
         component: HorizontalGallery,
         code: horizontalGalleryCode,
+        css: horizontalGalleryCss,
       },
       "physics-modal": {
         name: "Physics Modal",
         component: PhysicsModal,
         code: physicsModalCode,
+        css: physicsModalCss,
       },
       "sliding-indicator": {
         name: "Sliding Indicator",
         component: SlidingIndicator,
         code: slidingIndicatorCode,
+        css: slidingIndicatorCss,
       },
       "video-hover-preview": {
         name: "Video Hover Preview",

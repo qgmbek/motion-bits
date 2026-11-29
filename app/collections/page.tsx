@@ -43,7 +43,6 @@ export default function CollectionsPage() {
   const activeEntry = ANIMATIONS_BY_ID[currentSlug];
   const category = Object.values(ANIMATIONS).find(({ items }) => Object.hasOwn(items, currentSlug));
   const CategoryIcon = category?.icon;
-  const scrollDemo = currentSlug === "horizontal-gallery";
 
   return (
     <main ref={pageRef} id="main" tabIndex={-1}
@@ -74,7 +73,7 @@ export default function CollectionsPage() {
             {tab === "demo" ? (
               <div className={styles.preview} data-reveal="wipe down" data-intro data-reveal-step="1">
                 <div className={styles.toolbar}>
-                  <span className={styles.previewLabel} data-reveal="fade right" data-reveal-detail>{scrollDemo ? "Scroll inside to preview" : "Live preview"}</span>
+                  <span className={styles.previewLabel} data-reveal="fade right" data-reveal-detail>Live preview</span>
                   <button type="button" className={styles.replayButton} onClick={() => setReplayKey((key) => key + 1)}
                     data-reveal="slide left" data-reveal-detail data-reveal-step="1">
                     <RotateCcw size={14} aria-hidden="true" /> Replay

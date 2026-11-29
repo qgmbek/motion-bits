@@ -5,7 +5,6 @@ import { Sparkles, Code2, Lightbulb, Layers } from "lucide-react";
 
 import GravityDrop from "@/app/animations/text/GravityDrop/GravityDrop";
 import KineticText from "@/app/animations/text/KineticReveal/KineticReveal";
-import PositonalReveal from "@/app/animations/text/PositionalReveal/PositionalReveal";
 
 export default function WhyMotionBits() {
   return (
@@ -16,18 +15,14 @@ export default function WhyMotionBits() {
             <GravityDrop>One place for UI motion</GravityDrop>
           </h2>
 
-          <PositonalReveal>
-            <p className={styles.text}>
-              Finding good UI animation inspiration usually means jumping
-              between dozens of websites, design galleries, and code examples.
-            </p>
-          </PositonalReveal>
-          <PositonalReveal>
-            <p className={styles.text}>
-              Motion Bits collects practical interface animations in one place —
-              so you can explore ideas and directly use them in real projects.
-            </p>
-          </PositonalReveal>
+          <p className={styles.text}>
+            Finding good UI animation inspiration usually means jumping
+            between dozens of websites, design galleries, and code examples.
+          </p>
+          <p className={styles.text}>
+            Motion Bits collects practical interface animations in one place —
+            so you can explore ideas and directly use them in real projects.
+          </p>
         </div>
 
         <div className={styles.cards}>
@@ -36,9 +31,7 @@ export default function WhyMotionBits() {
             <h3>
               <KineticText>Animation Inspiration</KineticText>
             </h3>
-            <PositonalReveal>
-              <p>Explore modern UI motion patterns used in real interfaces.</p>
-            </PositonalReveal>
+            <p>Explore modern UI motion patterns used in real interfaces.</p>
           </div>
 
           <div className={`${styles.card} ${styles.card2}`}>
@@ -46,9 +39,7 @@ export default function WhyMotionBits() {
             <h3>
               <KineticText>Production Ready</KineticText>
             </h3>
-            <PositonalReveal>
-              <p>Animations built for React and Next.js applications.</p>
-            </PositonalReveal>
+            <p>Animations built for React and Next.js applications.</p>
           </div>
 
           <div className={`${styles.card} ${styles.card3}`}>
@@ -56,11 +47,9 @@ export default function WhyMotionBits() {
             <h3>
               <KineticText>Creative Ideas</KineticText>
             </h3>
-            <PositonalReveal>
-              <p>
-                Discover motion patterns you may not have considered before.
-              </p>
-            </PositonalReveal>
+            <p>
+              Discover motion patterns you may not have considered before.
+            </p>
           </div>
 
           <div className={`${styles.card} ${styles.card4}`}>
@@ -68,9 +57,7 @@ export default function WhyMotionBits() {
             <h3>
               <KineticText>Reusable Components</KineticText>
             </h3>
-            <PositonalReveal>
-              <p>Drop animations directly into your projects.</p>
-            </PositonalReveal>
+            <p>Drop animations directly into your projects.</p>
           </div>
         </div>
       </div>

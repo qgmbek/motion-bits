@@ -16,6 +16,10 @@ export default function CodePanel({ slug }: { slug: AnimationSlug }) {
   const [highlighted, setHighlighted] = useState<HighlightedCode | null>(null);
   const animation = ANIMATIONS_BY_ID[slug];
   const usage = ANIMATION_USAGE[slug];
+  const dependencies = [...new Set(
+    Array.from(animation.code.matchAll(/from ["']([^./][^"']*)["']/g), ([, name]) => name)
+      .filter((name) => name !== "react" && name !== "react-dom"),
+  )];
 
   useEffect(() => {
     const controller = new AbortController();
@@ -45,6 +49,7 @@ export default function CodePanel({ slug }: { slug: AnimationSlug }) {
       <p className={styles.codeHint} data-reveal="fade up" data-reveal-detail data-intro>
         Save the component above as <code>{usage.fileName}</code>, then import it into your page as shown here.
         {animation.css && " Save the CSS alongside it using the filename in the component’s import."}
+        {dependencies.length > 0 && ` Install the required package${dependencies.length === 1 ? "" : "s"}: ${dependencies.join(", ")}.`}
       </p>
       <CodeBlock code={usage.code} language="tsx" label="Usage" html={highlighted?.usage} />
     </div>

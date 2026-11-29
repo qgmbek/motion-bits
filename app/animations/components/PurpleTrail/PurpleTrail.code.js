@@ -1,4 +1,6 @@
-const code = `import { useEffect, useRef } from "react";
+const code = `"use client";
+
+import { useEffect, useRef } from "react";
 
 type Point = {
   x: number;

@@ -1,4 +1,4 @@
-import type { AnimationSlug } from "./registry";
+import type { AnimationSlug } from "./snippets";
 
 type UsageExample = {
   fileName: string;
@@ -96,24 +96,15 @@ export const ANIMATION_USAGE: Record<AnimationSlug, UsageExample> = {
   "marquee-strip": example("MarqueeStrip"),
   "ripple-surface": example("RippleSurface"),
   "floating-label": example("FloatingLabel"),
-  "expandable-card": example("ExpandableCard", `<ExpandableCard title="Project details">
-  <p>Click the card to reveal more about your project.</p>
-</ExpandableCard>`),
-  "fullscreen-menu": example("FullscreenMenu"),
-  "horizontal-gallery": example("HorizontalGallery", `<div
-  ref={scrollContainer}
-  style={{ height: 500, overflowY: "auto", containerType: "size" }}
->
-  <HorizontalGallery
-    items={["Design", "Build", "Launch", "Repeat"]}
-    scrollContainer={scrollContainer}
-  />
-</div>`, {
-    imports: 'import { useRef } from "react";',
-    setup: "const scrollContainer = useRef<HTMLDivElement>(null);",
-  }),
-  "physics-modal": example("PhysicsModal"),
-  "sliding-indicator": example("SlidingIndicator", '<SlidingIndicator items={["Overview", "Features", "Pricing"]} />'),
+  "expandable-card": example("ExpandableCard", "<ExpandableCard />"),
+  "fullscreen-menu": example("FullscreenMenu", `<div style={{ position: "relative", height: "100vh" }}>
+  <FullscreenMenu />
+</div>`),
+  "horizontal-gallery": example("HorizontalGallery"),
+  "physics-modal": example("PhysicsModal", `<div style={{ position: "relative", height: "100vh" }}>
+  <PhysicsModal />
+</div>`),
+  "sliding-indicator": example("SlidingIndicator"),
   "video-hover-preview": example("VideoHoverPreview", `<VideoHoverPreview
   src="https://mdn.github.io/shared-assets/videos/flower.mp4"
   poster="https://mdn.github.io/shared-assets/images/examples/flowers.jpg"
