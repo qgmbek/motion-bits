@@ -47,6 +47,7 @@ import VerticalCascade from "./text/VerticalCascade/VerticalCascade";
 import PrismaticShift from "./text/PrismaticShift/PrismaticShift";
 import TextSlide from "./text/TextSlide/TextSlide";
 import TextGlitch from "./text/TextGlitch/TextGlitch";
+import WordReel from "./text/WordReel/WordReel";
 
 import blurTextCode from "./text/BlurText/BlurText.code";
 import perLetterBlurCode from "./text/PerLetterBlur/PerLetterBlur.code";
@@ -94,6 +95,7 @@ import verticalCascadeCode from "./text/VerticalCascade/VerticalCascade.code";
 import prismaticShiftCode from "./text/PrismaticShift/PrismaticShift.code.js";
 import textSlideCode from "./text/TextSlide/TextSlide.code.js";
 import textGlitchCode from "./text/TextGlitch/TextGlitch.code.js";
+import wordReelCode from "./text/WordReel/WordReel.code.js";
 
 import CodeGrid from "./components/CodeGrid/CodeGrid";
 import BorderShard from "./components/BorderShard/BorderShard";
@@ -413,6 +415,11 @@ export const ANIMATIONS = {
         name: "Text Glitch",
         component: TextGlitch,
         code: textGlitchCode,
+      },
+      "word-reel": {
+        name: "Word Reel",
+        component: WordReel,
+        code: wordReelCode,
       },
     },
   },

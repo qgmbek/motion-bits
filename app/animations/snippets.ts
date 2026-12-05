@@ -44,6 +44,7 @@ import verticalCascadeCode from "./text/VerticalCascade/VerticalCascade.code";
 import prismaticShiftCode from "./text/PrismaticShift/PrismaticShift.code.js";
 import textSlideCode from "./text/TextSlide/TextSlide.code.js";
 import textGlitchCode from "./text/TextGlitch/TextGlitch.code.js";
+import wordReelCode from "./text/WordReel/WordReel.code.js";
 import codegrid, { css as codegridCss } from "./components/CodeGrid/CodeGrid.code";
 import borderShard, { css as borderShardCss } from "./components/BorderShard/BorderShard.code";
 import gradientBorder, { css as gradientBorderCss } from "./components/GradientBorder/GradientBorder.code";
@@ -128,6 +129,7 @@ export const ANIMATION_SNIPPETS = {
   "prismatic-shift": { code: prismaticShiftCode },
   "text-slide": { code: textSlideCode },
   "text-glitch": { code: textGlitchCode },
+  "word-reel": { code: wordReelCode },
   "code-grid": { code: codegrid, css: codegridCss },
   "border-shard": { code: borderShard, css: borderShardCss },
   "gradient-border": { code: gradientBorder, css: gradientBorderCss },

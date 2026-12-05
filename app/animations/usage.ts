@@ -82,6 +82,7 @@ export const ANIMATION_USAGE: Record<AnimationSlug, UsageExample> = {
   "prismatic-shift": textExample("PrismaticShift"),
   "text-slide": textExample("TextSlide"),
   "text-glitch": textExample("TextGlitch"),
+  "word-reel": textExample("WordReel", "Make it", 'words={["move", "clear", "quiet"]} interval={2400}'),
 
   "code-grid": example("CodeGrid"),
   "border-shard": example("BorderShard"),
