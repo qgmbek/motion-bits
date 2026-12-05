@@ -123,4 +123,6 @@ export const ANIMATION_USAGE: Record<AnimationSlug, UsageExample> = {
   "slide-arrow-button": example("SlideArrowButton"),
   "success-morph-button": example("SuccessMorphButton"),
   "morph-shade-button": example("MorphShadeButton"),
+  "swing-button": example("SwingButton"),
+  "echo-button": example("EchoButton"),
 };

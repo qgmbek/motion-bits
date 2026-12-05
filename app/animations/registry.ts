@@ -163,6 +163,8 @@ import GhostFillButton from "./buttons/GhostFillButton/GhostFillButton";
 import SlideArrowButton from "./buttons/SlideArrowButton/SlideArrowButton";
 import SuccessMorphButton from "./buttons/SuccessMorphButton/SuccessMorphButton";
 import MorphShadeButton from "./buttons/MorphShadeButton/MorphShadeButton";
+import SwingButton from "./buttons/SwingButton/SwingButton";
+import EchoButton from "./buttons/EchoButton/EchoButton";
 import borderRevealButtonCode from "./buttons/BorderRevealButton/BorderRevealButton.code";
 import pixelDissolveButtonCode from "./buttons/PixelDissolveButton/PixelDissolveButton.code";
 import liquidFillButtonCode from "./buttons/LiquidFillButton/LiquidFillButton.code";
@@ -173,6 +175,8 @@ import ghostFillButtonCode from "./buttons/GhostFillButton/GhostFillButton.code"
 import slideArrowButtonCode from "./buttons/SlideArrowButton/SlideArrowButton.code";
 import successMorphButtonCode from "./buttons/SuccessMorphButton/SuccessMorphButton.code";
 import morphShadeButtonCode from "./buttons/MorphShadeButton/MorphShadeButton.code.js";
+import swingButtonCode from "./buttons/SwingButton/SwingButton.code.js";
+import echoButtonCode from "./buttons/EchoButton/EchoButton.code.js";
 
 export type AnimationEntry = {
   name: string;
@@ -599,6 +603,16 @@ export const ANIMATIONS = {
         name: "Morph Shade Button",
         component: MorphShadeButton,
         code: morphShadeButtonCode,
+      },
+      "swing-button": {
+        name: "Swing Button",
+        component: SwingButton,
+        code: swingButtonCode,
+      },
+      "echo-button": {
+        name: "Echo Button",
+        component: EchoButton,
+        code: echoButtonCode,
       },
     },
   },

@@ -76,6 +76,8 @@ import ghostFillButtonCode from "./buttons/GhostFillButton/GhostFillButton.code"
 import slideArrowButtonCode from "./buttons/SlideArrowButton/SlideArrowButton.code";
 import successMorphButtonCode from "./buttons/SuccessMorphButton/SuccessMorphButton.code";
 import morphShadeButtonCode from "./buttons/MorphShadeButton/MorphShadeButton.code.js";
+import swingButtonCode from "./buttons/SwingButton/SwingButton.code.js";
+import echoButtonCode from "./buttons/EchoButton/EchoButton.code.js";
 
 export type AnimationSnippet = {
   code: string;
@@ -161,6 +163,8 @@ export const ANIMATION_SNIPPETS = {
   "slide-arrow-button": { code: slideArrowButtonCode },
   "success-morph-button": { code: successMorphButtonCode },
   "morph-shade-button": { code: morphShadeButtonCode },
+  "swing-button": { code: swingButtonCode },
+  "echo-button": { code: echoButtonCode },
 } satisfies Record<string, AnimationSnippet>;
 
 export type AnimationSlug = keyof typeof ANIMATION_SNIPPETS;
