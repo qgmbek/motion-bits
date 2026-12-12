@@ -37,6 +37,30 @@ export function SilverFlare({ className }: { className?: string }) {
   );
 }
 
+// A fine engraved index dial to frame the existing hero sculpture.
+export function EtchedDial({ className, orbitClassName }: { className?: string; orbitClassName?: string }) {
+  return (
+    <svg viewBox="0 0 500 500" fill="none" aria-hidden="true" focusable="false" className={className}>
+      <circle cx="250" cy="250" r="226" stroke="currentColor" strokeOpacity=".19" strokeDasharray="1 8" />
+      <circle cx="250" cy="250" r="213" stroke="currentColor" strokeOpacity=".14" strokeDasharray="52 12 1 12" />
+      <circle cx="250" cy="250" r="198" stroke="currentColor" strokeOpacity=".1" />
+      <g className={orbitClassName} stroke="currentColor" strokeLinecap="round">
+        {Array.from({ length: 72 }, (_, i) => (
+          <path key={i} d={i % 6 === 0 ? "M250 23v11" : "M250 27v5"}
+            strokeWidth={i % 6 === 0 ? "1.1" : ".6"} strokeOpacity={i % 6 === 0 ? ".38" : ".2"}
+            transform={`rotate(${i * 5} 250 250)`} />
+        ))}
+        <path d="M250 11v9m239 230h-9M250 489v-9M11 250h9" strokeWidth="1.1" strokeOpacity=".38" />
+        <circle cx="250" cy="18" r="2.2" fill="var(--accent, #d0ff71)" stroke="none" />
+        <circle cx="482" cy="250" r="1.5" fill="currentColor" stroke="none" strokeOpacity=".55" />
+        <circle cx="250" cy="482" r="1.5" fill="currentColor" stroke="none" strokeOpacity=".55" />
+        <circle cx="18" cy="250" r="1.5" fill="currentColor" stroke="none" strokeOpacity=".55" />
+      </g>
+      <path d="M61 145V61h84m210 0h84v84M61 355v84h84m210 0h84v-84" stroke="currentColor" strokeOpacity=".18" strokeWidth=".8" />
+    </svg>
+  );
+}
+
 // A short pavé setting used as trim, with the center stone following the active accent.
 export function RhinestoneTrim({ className }: { className?: string }) {
   const id = useId().replace(/:/g, "");

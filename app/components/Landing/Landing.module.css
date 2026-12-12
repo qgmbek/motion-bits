@@ -92,13 +92,14 @@
 .titleLine + .titleLine { color: #c6c3bc; }
 .paveTitle {
   color: #f2f0e8;
-  background-image: url("/details/pave-crystals.svg"), linear-gradient(135deg, #fff 3%, #d9ded9 36%, #f5f3e9 54%, #a7b4b1 77%, #f7f5ed);
-  background-position: center, center;
-  background-repeat: repeat, no-repeat;
-  background-size: 56px 56px, 100% 100%;
+  background-image: linear-gradient(112deg, transparent 39%, #fff9 49%, #fff2 52%, transparent 60%), url("/details/pave-crystals.svg"), linear-gradient(135deg, #fff 3%, #d9ded9 36%, #f5f3e9 54%, #a7b4b1 77%, #f7f5ed);
+  background-position: 220% center, center, center;
+  background-repeat: no-repeat, repeat, no-repeat;
+  background-size: 220% 100%, 56px 56px, 100% 100%;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: paveSweep 9s cubic-bezier(.45, 0, .55, 1) infinite;
 }
 .hero h1 .titlePeriod {
   color: var(--accent);
@@ -153,6 +154,37 @@
   height: clamp(27.5rem, calc(100svh - 8.15rem), 42.5rem);
   margin-top: clamp(1.25rem, 2.6vw, 2.5rem);
 }
+.stageDial {
+  position: absolute;
+  z-index: 0;
+  inset: 1% 1% 7%;
+  width: 98%;
+  height: 92%;
+  overflow: visible;
+  color: #c4d1c9;
+  opacity: .8;
+  pointer-events: none;
+  filter: drop-shadow(0 0 14px #e5f3e708);
+}
+.dialDrift { transform-box: fill-box; transform-origin: center; animation: dialDrift 72s linear infinite; }
+.stageIndex {
+  position: absolute;
+  z-index: 1;
+  top: 12%;
+  left: .25rem;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: .42rem;
+  color: #d9d8ce;
+  font: 600 .57rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .14em;
+  opacity: .72;
+  pointer-events: none;
+}
+.stageIndex span { grid-column: 1; color: #858985; font-size: .47rem; }
+.stageIndex b { grid-column: 2; grid-row: 1 / span 2; font-size: .95rem; font-weight: 500; letter-spacing: -.04em; }
+.stageIndex i { grid-column: 1 / -1; width: 2.9rem; height: 1px; margin-top: .45rem; background: linear-gradient(90deg, #d7ded1a6, transparent); }
 .sculpture { position: absolute; inset: -.9rem -1.5rem 4.6rem; }
 .sculptureCanvas {
   position: absolute;
@@ -238,6 +270,28 @@
   backdrop-filter: blur(18px);
   font-size: .875rem;
   transform: rotate(-3deg);
+}
+.inspector::before {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f4f5ed75, #a9bbb53d, transparent);
+  content: "";
+}
+.inspector::after {
+  position: absolute;
+  inset: .25rem;
+  border-radius: .5rem;
+  background:
+    radial-gradient(circle, #f8fff1bd 0 1px, transparent 1.6px) left top / 5px 5px no-repeat,
+    radial-gradient(circle, #f8fff17d 0 1px, transparent 1.6px) right top / 5px 5px no-repeat,
+    radial-gradient(circle, #f8fff17d 0 1px, transparent 1.6px) left bottom / 5px 5px no-repeat,
+    radial-gradient(circle, #f8fff1bd 0 1px, transparent 1.6px) right bottom / 5px 5px no-repeat;
+  opacity: .7;
+  pointer-events: none;
+  content: "";
 }
 .colorControl, .lightControl { display: grid; gap: .5rem; min-width: 0; }
 .swatches { display: flex; gap: .25rem; }
@@ -357,8 +411,20 @@
   pointer-events: none;
   content: "";
 }
+.bento > figure::after {
+  position: absolute;
+  z-index: 2;
+  inset: -20% auto -20% -50%;
+  width: 18%;
+  background: linear-gradient(90deg, transparent, #eef5f12b, transparent);
+  opacity: 0;
+  transform: skewX(-18deg);
+  pointer-events: none;
+  content: "";
+}
 .bento > figure:is(:hover, :focus-within) { border-color: #e3e6ef30; box-shadow: inset 0 1px #ffffff09, 0 8px 24px #0002; }
 .bento > figure:is(:hover, :focus-within)::before { opacity: 1; }
+.bento > figure:is(:hover, :focus-within)::after { animation: cardGlint 760ms var(--ease) both; }
 .cardJewels {
   position: absolute;
   z-index: 2;
@@ -621,6 +687,12 @@
   .heroCopy:hover .heroFlare { transform: rotate(8deg); filter: drop-shadow(0 0 5px #effde040); }
 }
 
+@keyframes paveSweep {
+  0%, 64% { background-position: 220% center, center, center; }
+  82%, 100% { background-position: -180% center, center, center; }
+}
+@keyframes cardGlint { from { left: -50%; opacity: 0; } 22% { opacity: .8; } to { left: 135%; opacity: 0; } }
+@keyframes dialDrift { to { transform: rotate(360deg); } }
 @keyframes blurIn { from { opacity: 0; filter: blur(10px); transform: translateY(12px); } to { opacity: 1; filter: none; transform: none; } }
 
 @media (max-width: 52rem) {
@@ -637,6 +709,8 @@
   .hero h1 { font-size: clamp(3.4rem, 12.8vw, 5.5rem); }
   .heroDescription { margin-block: .875rem 1.125rem; }
   .heroStage { height: clamp(18.25rem, 95vw, 29rem); margin-top: .375rem; }
+  .stageDial { inset: 2% 0 10%; width: 100%; height: 88%; opacity: .68; }
+  .stageIndex { top: 6%; left: .1rem; }
   .sectionJewels { width: 5rem; height: 2.6rem; }
   .sectionGem { right: .15rem; width: 1.15rem; height: 1.15rem; }
   .sectionFlare { top: 1.45rem; right: 1.65rem; width: .65rem; height: .65rem; }
@@ -658,7 +732,7 @@
 }
 
 @media (forced-colors: active) {
-  .paveTitle { background: none; -webkit-text-fill-color: currentColor; }
+  .paveTitle { background: none; -webkit-text-fill-color: currentColor; animation: none; }
   .hero h1 .titlePeriod { background: none; -webkit-text-fill-color: currentColor; }
   .lightControl input::-webkit-slider-runnable-track { background: CanvasText; box-shadow: none; }
   .lightControl input::-moz-range-track { background: CanvasText; box-shadow: none; }

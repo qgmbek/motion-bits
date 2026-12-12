@@ -12,7 +12,7 @@ import BlurText from "../../animations/text/BlurText/BlurText";
 import GradientFlow from "../../animations/text/GradientFlow/GradientFlow";
 import { useSiteMotion } from "../SiteMotion";
 import { usePageReveals } from "../Reveal/usePageReveals";
-import { CutGem, RhinestoneTrim, SilverFlare } from "./PreciousDetails";
+import { CutGem, EtchedDial, RhinestoneTrim, SilverFlare } from "./PreciousDetails";
 import revealStyles from "../Reveal/Reveal.module.css";
 import styles from "./Landing.module.css";
 
@@ -163,6 +163,8 @@ export default function Landing() {
           </div>
 
           <div className={styles.heroStage} data-cursor-quiet>
+            <EtchedDial className={styles.stageDial} orbitClassName={styles.dialDrift} />
+            <div className={styles.stageIndex} aria-hidden="true"><span>FIGURE</span><b>01</b><i /></div>
             <HeroSculpture accent={accent} light={light} />
             <p className={styles.comingSoon}>Animated 3D <span>Components coming soon</span></p>
             <div className={styles.inspector} role="group" aria-label="Sculpture appearance">
