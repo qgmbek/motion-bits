@@ -1,9 +1,23 @@
 .footer {
   --gutter: clamp(1.25rem, 5vw, 6rem);
+  position: relative;
   background: #0f0f12;
   color: #eeece5;
   font: 1rem var(--font-manrope), var(--font-red-hat-text), sans-serif;
 }
+
+.jewelRule {
+  position: absolute;
+  top: .05rem;
+  left: 50%;
+  width: min(5.5rem, 24vw);
+  height: 1rem;
+  transform: translateX(-50%);
+  opacity: .32;
+  pointer-events: none;
+}
+
+.jewelRule svg { display: block; width: 100%; height: auto; }
 
 .inner {
   display: flex;
@@ -18,6 +32,9 @@
 }
 
 .home, .inner nav a { display: inline-flex; align-items: center; min-height: 2.5rem; }
+.home { position: relative; padding-right: .4rem; }
+.home > svg { position: absolute; top: .1rem; right: -.05rem; width: .58rem; height: .58rem; opacity: .52; transform: rotate(13deg); filter: drop-shadow(0 1px 1px #0008); }
 .inner nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; color: #aeaca8; font-size: .8125rem; font-weight: 650; }
+.inner nav a { transition: color 180ms; }
 .inner nav a:hover { color: var(--accent); }
-.inner a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

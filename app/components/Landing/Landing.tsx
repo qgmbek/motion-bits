@@ -73,7 +73,7 @@ function useReducedMotion() {
 
 type Reveal = `${"fade" | "wipe" | "slide"} ${"up" | "down" | "left" | "right"}`;
 
-function BentoPreview({ name, category, className, reduced, reveal, step, playOnTileHover = true, jeweled = false, children }: {
+function BentoPreview({ name, category, className, reduced, reveal, step, playOnTileHover = true, jeweled = true, children }: {
   name: string;
   category: string;
   className: string;
@@ -103,7 +103,10 @@ function BentoPreview({ name, category, className, reduced, reveal, step, playOn
         else play();
       }}
       onPointerLeave={() => { queuedHover.current = false; }}>
-      {jeweled && <div className={styles.cardJewels} aria-hidden="true"><RhinestoneTrim className={styles.cardTrim} /><CutGem className={styles.cardGem} /></div>}
+      {jeweled && <div className={styles.cardJewels} aria-hidden="true">
+        <RhinestoneTrim className={styles.cardTrim} />
+        <CutGem className={styles.cardGem} />
+      </div>}
       <div ref={artRef} className={styles.bentoArt} aria-hidden="true" data-reveal="fade up" data-reveal-detail
         onAnimationEnd={(event) => {
           if (event.target === event.currentTarget && queuedHover.current && !reduced) play();
@@ -287,15 +290,27 @@ export default function Landing() {
           <div className={styles.openSourceGlow} aria-hidden="true" />
           <div className={styles.sourceCorner} aria-hidden="true"><RhinestoneTrim /><CutGem /></div>
           <div className={styles.openSourceBody}>
-            <div>
+            <div className={styles.sourceCopy}>
+              <div className={styles.licenseSeal}><CutGem /> <span>MIT License</span><SilverFlare /></div>
               <h2 id="open-source-title" data-reveal="wipe up" data-reveal-detail>Open source</h2>
               <p data-reveal="fade right" data-reveal-detail data-reveal-step="1">Free to use, modify, and share under the MIT license.</p>
               <a href={repository} target="_blank" rel="noreferrer" className={styles.githubButton}
-                data-reveal="slide up" data-reveal-detail data-reveal-step="2"><Github size={17} /> View source</a>
+                data-reveal="slide up" data-reveal-detail data-reveal-step="2"><CutGem className={styles.githubGem} /><Github size={17} /> View source <RhinestoneTrim className={styles.githubTrim} /></a>
             </div>
             <div className={styles.sourceArtwork} data-reveal="slide up" data-reveal-detail data-reveal-step="1" aria-hidden="true">
-              <div className={styles.sourceOrbits}><i /><i /><i /><CutGem className={styles.orbitGem} /></div>
-              <div className={styles.sourceEmblem}><Github size={46} strokeWidth={1.35} /><RhinestoneTrim className={styles.emblemTrim} /></div>
+              <div className={styles.sourceOrbits}>
+                <i /><i /><i />
+                <CutGem className={`${styles.orbitGem} ${styles.orbitGemTwo}`} />
+                <CutGem className={`${styles.orbitGem} ${styles.orbitGemThree}`} />
+                <SilverFlare className={styles.orbitFlare} />
+                <SilverFlare className={`${styles.orbitFlare} ${styles.orbitFlareTwo}`} />
+              </div>
+              <div className={styles.sourceEmblem}>
+                <CutGem className={styles.emblemGem} />
+                <SilverFlare className={styles.emblemFlare} />
+                <Github size={46} strokeWidth={1.35} />
+                <RhinestoneTrim className={styles.emblemTrim} />
+              </div>
             </div>
           </div>
         </section>

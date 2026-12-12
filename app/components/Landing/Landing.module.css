@@ -498,27 +498,26 @@
 .cardJewels {
   position: absolute;
   z-index: 2;
-  top: .625rem;
-  right: .75rem;
-  width: 7.5rem;
-  height: 1.5rem;
+  top: .45rem;
+  right: .65rem;
+  width: 5.75rem;
+  height: 1.1rem;
   pointer-events: none;
 }
-.cardTrim { position: absolute; top: .1rem; left: 0; width: 6rem; height: auto; opacity: .75; transition: opacity 220ms; }
+.cardTrim { position: absolute; top: .2rem; left: 0; width: 4.9rem; height: auto; opacity: .58; filter: drop-shadow(0 1px 1px #0004); transition: opacity 220ms, filter 220ms; }
 .cardGem {
   position: absolute;
-  top: .125rem;
+  top: .05rem;
   right: 0;
-  width: 1.125rem;
-  height: 1.125rem;
-  opacity: .85;
-  transform: rotate(13deg);
-  filter: drop-shadow(1px 2px 1px #0009);
+  width: .8rem;
+  height: .8rem;
+  opacity: .72;
+  filter: drop-shadow(1px 1px 1px #0007);
   transition: opacity 220ms, filter 220ms;
   pointer-events: none;
 }
-.bento > figure:is(:hover, :focus-within) .cardGem { opacity: 1; filter: drop-shadow(0 0 3px #e0ecda55); }
-.bento > figure:is(:hover, :focus-within) .cardTrim { opacity: 1; }
+.bento > figure:is(:hover, :focus-within) .cardGem { opacity: .9; filter: drop-shadow(0 0 2px #e0ecda77); }
+.bento > figure:is(:hover, :focus-within) .cardTrim { opacity: .78; filter: drop-shadow(0 0 2px #e0ecda55); }
 .bento > :is(.gradientDemo, .ludwigDemo) { grid-column: span 6; }
 .bentoArt {
   position: relative;
@@ -631,20 +630,23 @@
   isolation: isolate;
   overflow: hidden;
   padding: clamp(1.5rem, 4.8vw, 4.25rem);
-  border: 1px solid #ffffff20;
+  border: 1px solid #c8d9c43d;
   border-radius: 1.125rem;
-  background: linear-gradient(145deg, #1b1e1a, #141719 49%, #191922);
-  box-shadow: inset 0 1px #ffffff10, 0 20px 46px #0003;
+  background:
+    radial-gradient(ellipse at 77% 50%, #8dcab11a, transparent 37%),
+    radial-gradient(ellipse at 8% 0%, #c4afed18, transparent 40%),
+    linear-gradient(145deg, #1b1e1a, #141719 49%, #191922);
+  box-shadow: inset 0 1px #ffffff10, inset 0 0 0 5px #ffffff03, 0 20px 46px #0003;
 }
-.sourceCorner { position: absolute; z-index: 1; top: .9rem; right: 1.1rem; width: 7.25rem; height: 1.75rem; pointer-events: none; }
-.sourceCorner > svg:first-child { position: absolute; inset: 0 auto auto 0; width: 6.2rem; height: auto; opacity: .58; }
+.sourceCorner { position: absolute; z-index: 1; top: .9rem; right: 1.1rem; width: 7.25rem; height: 1.75rem; pointer-events: none; opacity: .62; }
+.sourceCorner > svg:first-child { position: absolute; inset: 0 auto auto 0; width: 6.2rem; height: auto; filter: drop-shadow(0 1px 3px #d6e8ce33); }
 .sourceCorner > svg:last-child { position: absolute; top: -.05rem; right: 0; width: 1.05rem; height: 1.05rem; transform: rotate(13deg); filter: drop-shadow(1px 2px 1px #0009); }
 .openSourceGlow {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 12% 95%, #a9b78d13, transparent 62%),
-    radial-gradient(ellipse at 85% 20%, #9387bc28, transparent 53%);
+    radial-gradient(ellipse at 12% 95%, #a9b78d18, transparent 62%),
+    radial-gradient(ellipse at 85% 20%, #9387bc2e, transparent 53%);
   pointer-events: none;
 }
 .openSourceBody {
@@ -654,51 +656,82 @@
   align-items: center;
   gap: clamp(1.5rem, 5vw, 5rem);
 }
+.sourceCopy { position: relative; z-index: 1; }
+.licenseSeal {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-bottom: 1rem;
+  padding: .35rem .6rem;
+  border: 1px solid #d5e6cf36;
+  border-radius: 999px;
+  background: linear-gradient(110deg, #d7eee20b, #b7a1e611);
+  color: #d4ddcf;
+  font-size: .65rem;
+  font-weight: 650;
+  letter-spacing: .14em;
+  line-height: 1;
+  text-transform: uppercase;
+  box-shadow: inset 0 1px #ffffff0c, 0 4px 16px #0002;
+}
+.licenseSeal svg:first-child { width: .78rem; height: .78rem; filter: drop-shadow(0 0 3px #d0e5b766); }
+.licenseSeal svg:last-child { width: .55rem; height: .55rem; opacity: .78; }
 .openSource h2 { font-size: clamp(2.5rem, 5.5vw, 5rem); }
 .githubButton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: .55rem;
   min-height: 2.75rem;
   margin-top: 1.5rem;
-  padding: .55rem .85rem;
-  border: 1px solid #ffffff24;
-  border-radius: .45rem;
-  background: #ffffff06;
-  color: #e5e1d6;
+  padding: .55rem 1rem .7rem .8rem;
+  border: 1px solid #d6e8cf3e;
+  border-radius: .55rem;
+  background: linear-gradient(135deg, #ffffff0b, #c7efd10b 56%, #b6a5e30b);
+  color: #eeeade;
   font-size: .875rem;
-  transition: background-color 180ms, border-color 180ms;
+  box-shadow: inset 0 1px #ffffff12, 0 6px 18px #0002;
+  transition: background 220ms, border-color 220ms, box-shadow 220ms, transform 220ms var(--ease);
 }
-.githubButton:hover { background: #ffffff10; border-color: #ffffff3b; }
+.githubButton:hover { background: linear-gradient(135deg, #ffffff13, #c7efd116 56%, #b6a5e318); border-color: #d6e8cf72; box-shadow: inset 0 1px #ffffff1d, 0 0 22px #b5d8c219, 0 8px 20px #0003; transform: translateY(-2px); }
+.githubGem { width: .82rem; height: .82rem; filter: drop-shadow(0 1px 2px #0009); }
+.githubTrim { position: absolute; z-index: -1; right: .55rem; bottom: -.35rem; left: .55rem; width: calc(100% - 1.1rem); height: auto; opacity: .45; filter: drop-shadow(0 0 4px #d9e5d544); pointer-events: none; }
 .sourceArtwork {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: clamp(12rem, 20vw, 17.5rem);
+  min-height: clamp(15rem, 23vw, 20rem);
+  perspective: 800px;
 }
 .sourceArtwork::before {
   position: absolute;
   inset: -15% -12%;
-  background-image: radial-gradient(#e1ded044 1px, transparent 1px);
-  background-size: 15px 15px;
+  background-image: radial-gradient(#e1ded066 .8px, transparent 1px), radial-gradient(#d6e6d81f 1px, transparent 1px);
+  background-position: 0 0, 7px 9px;
+  background-size: 18px 18px, 31px 31px;
   mask-image: radial-gradient(ellipse, #000 5%, transparent 69%);
-  opacity: .6;
+  opacity: .55;
   content: "";
 }
+.sourceArtwork::after { position: absolute; inset: 4% 6%; border: 1px solid #d8e8d20c; border-radius: 50%; box-shadow: 0 0 0 1.25rem #d8e8d204, 0 0 0 2.5rem #d8e8d203; content: ""; }
 .sourceOrbits {
   position: absolute;
-  width: min(100%, 23rem);
+  width: min(106%, 24rem);
   aspect-ratio: 1.46;
   transform: rotate(-21deg);
+  transition: transform 800ms var(--ease);
 }
 .sourceOrbits i {
   position: absolute;
   inset: 0;
-  border: 1px solid #cbd4bd31;
+  border: 1px solid #cbd4bd39;
   border-radius: 50%;
+  box-shadow: inset 0 0 9px #cbd4bd06, 0 0 9px #cbd4bd07;
 }
-.sourceOrbits i:nth-child(2) { inset: 12%; border-color: #cbd4bd22; }
-.sourceOrbits i:nth-child(3) { inset: 24%; border-color: #c2b5e036; }
+.sourceOrbits i:nth-child(2) { inset: 12%; border-color: #cbd4bd30; }
+.sourceOrbits i:nth-child(3) { inset: 24%; border-color: #c2b5e045; }
 .sourceOrbits i:first-child::after {
   position: absolute;
   top: 16%;
@@ -712,45 +745,46 @@
 }
 .orbitGem {
   position: absolute;
-  top: calc(16% - 5px);
-  left: calc(15% - 5px);
-  width: 1rem;
-  height: 1rem;
+  top: calc(16% - .55rem);
+  left: calc(15% - .55rem);
+  width: 1.1rem;
+  height: 1.1rem;
   transform: rotate(14deg);
-  filter: drop-shadow(1px 2px 2px #0009);
+  filter: drop-shadow(0 2px 3px #000b) drop-shadow(0 0 5px #d9ecd844);
   pointer-events: none;
-  transition: filter 300ms;
+  transition: filter 450ms, transform 700ms var(--ease);
 }
-.openSource:is(:hover, :focus-within) .orbitGem { filter: drop-shadow(0 0 4px #dcf0cf66); }
+.orbitGemTwo { top: 12%; right: 17%; left: auto; width: 1.3rem; height: 1.3rem; transform: rotate(-17deg); }
+.orbitGemThree { top: auto; bottom: 13%; left: 59%; width: .88rem; height: .88rem; transform: rotate(24deg); }
+.orbitFlare { position: absolute; top: 54%; left: 5%; width: .65rem; height: .65rem; opacity: .78; filter: drop-shadow(0 0 5px #e5ede6a6); transition: opacity 300ms, filter 300ms, transform 700ms var(--ease); }
+.orbitFlareTwo { top: auto; right: 6%; bottom: 23%; left: auto; width: .9rem; height: .9rem; opacity: .68; transform: rotate(15deg); }
+.openSource:is(:hover, :focus-within) .sourceOrbits { transform: rotate(-14deg) scale(1.035); }
+.openSource:is(:hover, :focus-within) .orbitGem { filter: drop-shadow(0 2px 3px #000b) drop-shadow(0 0 8px #dcf0cf9c); }
+.openSource:is(:hover, :focus-within) .orbitGemTwo { transform: rotate(-27deg) scale(1.08); }
+.openSource:is(:hover, :focus-within) .orbitGemThree { transform: rotate(36deg) scale(1.08); }
+.openSource:is(:hover, :focus-within) .orbitFlare { opacity: 1; filter: drop-shadow(0 0 8px #f0fff2d9); }
 .sourceEmblem {
   position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
-  width: clamp(5.5rem, 10vw, 8.5rem);
+  width: clamp(6.5rem, 10.5vw, 9rem);
   aspect-ratio: 1;
-  border: 1px solid #eeead24a;
-  border-radius: 24%;
-  background: linear-gradient(150deg, #aeb2a85c, #292d2cdd 45%, #a197bc32);
-  color: #eeebe0;
-  box-shadow: inset 0 1px #ffffff42, inset 0 -9px 22px #06070948, 0 19px 42px #07070b70;
+  border: 1px solid #e6ead29c;
+  border-radius: 29%;
+  background: radial-gradient(circle at 32% 18%, #f4f5dd5e, transparent 31%), linear-gradient(145deg, #9da69c9c, #303632ef 42%, #787e7482 64%, #24282b);
+  color: #f0f0e7;
+  box-shadow: inset 0 1px #ffffff69, inset 1px 0 #ffffff22, inset 0 -12px 27px #06070975, 0 19px 42px #07070b70, 0 0 36px #bcdaa41a;
   backdrop-filter: blur(10px);
   transform: rotate(-12deg);
-  transition: transform 550ms ease;
+  transition: transform 650ms var(--ease), box-shadow 500ms, border-color 500ms;
 }
-.openSource:hover .sourceEmblem { transform: translateY(-4px) rotate(-7deg); }
-.sourceEmblem::before {
-  position: absolute;
-  top: .625rem;
-  left: .625rem;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, #fff, #c4cec3 30%, #4b534f 65%, #e7eade);
-  box-shadow: 0 1px 2px #0009;
-  pointer-events: none;
-  content: "";
-}
-.emblemTrim { position: absolute; bottom: .4rem; left: 10%; width: 80%; height: auto; pointer-events: none; filter: drop-shadow(0 1px 1px #0008); }
+.openSource:is(:hover, :focus-within) .sourceEmblem { transform: translateY(-5px) rotate(-6deg) scale(1.045); border-color: #eff5c8c9; box-shadow: inset 0 1px #ffffff80, inset 1px 0 #ffffff30, inset 0 -12px 27px #06070975, 0 24px 48px #07070b8c, 0 0 52px #c7e9a22c; }
+.sourceEmblem::before { position: absolute; inset: .42rem; border: 1px solid #f0f1df32; border-radius: 23%; box-shadow: inset 0 1px #ffffff18, 0 0 14px #e5ecd515; pointer-events: none; content: ""; }
+.sourceEmblem > svg:nth-child(3) { z-index: 1; filter: drop-shadow(0 2px 3px #0009); }
+.emblemGem { position: absolute; z-index: 2; top: -.52rem; right: -.48rem; width: 1.48rem; height: 1.48rem; transform: rotate(18deg); filter: drop-shadow(0 3px 3px #000b) drop-shadow(0 0 6px #e5ecd54d); }
+.emblemFlare { position: absolute; z-index: 2; top: .45rem; left: .45rem; width: .8rem; height: .8rem; opacity: .86; filter: drop-shadow(0 0 4px #fff8); }
+.emblemTrim { position: absolute; z-index: 2; bottom: .25rem; left: 6%; width: 88%; height: auto; pointer-events: none; filter: drop-shadow(0 1px 2px #000a) drop-shadow(0 0 3px #e6f2d944); }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .heroFlare { transition: transform 600ms var(--ease), filter 600ms; }
