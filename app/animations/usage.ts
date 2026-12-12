@@ -53,6 +53,7 @@ export const ANIMATION_USAGE: Record<AnimationSlug, UsageExample> = {
   "per-word-hover": textExample("PerWordHover"),
   "soft-glow-pulse": textExample("SoftGlowPulse"),
   "gradient-flow": example("GradientFlow", '<GradientFlow text="Follow the flow" speed={6} direction="right" />'),
+  "pave-text": textExample("PaveText", "Make a moment.", ' shimmer tint="var(--accent, #d0ff71)"'),
   wednesday: textExample("Wednesday"),
   severance: textExample("Severance", "SEVERANCE"),
   "glitch-stabilize": textExample("GlitchStabilize"),

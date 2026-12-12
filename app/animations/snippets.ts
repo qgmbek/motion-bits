@@ -17,6 +17,7 @@ import perLetterHover from "./text/PerLetterHover/PerLetterHover.code";
 import perWordHover from "./text/PerWordHover/PerWordHover.code";
 import softGlowPulse from "./text/SoftGlowPulse/SoftGlowPulse.code";
 import gradientFlow from "./text/GradientFlow/GradientFlow.code";
+import paveTextCode, { css as paveTextCss } from "./text/PaveText/PaveText.code";
 import wednesday from "./text/Wednesday/Wednesday.code";
 import severanceCode from "./text/Severance/Severance.code";
 import glitchStabilize from "./text/GlitchStabilize/GlitchStabilize.code";
@@ -104,6 +105,7 @@ export const ANIMATION_SNIPPETS = {
   "per-word-hover": { code: perWordHover },
   "soft-glow-pulse": { code: softGlowPulse },
   "gradient-flow": { code: gradientFlow },
+  "pave-text": { code: paveTextCode, css: paveTextCss },
   "wednesday": { code: wednesday },
   "severance": { code: severanceCode },
   "glitch-stabilize": { code: glitchStabilize },

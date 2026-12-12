@@ -14,6 +14,7 @@ import NarrativeText from "./text/NarrativeText/NarrativeText";
 import ASCIIMorph from "./text/ASCIIMorph/ASCIIMorph";
 import GlitchStabilize from "./text/GlitchStabilize/GlitchStabilize";
 import GradientFlow from "./text/GradientFlow/GradientFlow";
+import PaveText from "./text/PaveText/PaveText";
 import SoftGlowPulse from "./text/SoftGlowPulse/SoftGlowPulse";
 import Wednesday from "./text/Wednesday/Wednesday";
 import Counter from "./text/Counter/Counter";
@@ -62,6 +63,7 @@ import narrativeText from "./text/NarrativeText/NarrativeText.code";
 import asmiiMorphCode from "./text/ASCIIMorph/ASCIIMorph.code";
 import glitchStabilize from "./text/GlitchStabilize/GlitchStabilize.code";
 import gradientFlow from "./text/GradientFlow/GradientFlow.code";
+import paveTextCode, { css as paveTextCss } from "./text/PaveText/PaveText.code";
 import softGlowPulse from "./text/SoftGlowPulse/SoftGlowPulse.code";
 import wednesday from "./text/Wednesday/Wednesday.code";
 import counter from "./text/Counter/Counter.code";
@@ -284,6 +286,12 @@ export const ANIMATIONS = {
         name: "Gradient Flow",
         component: GradientFlow,
         code: gradientFlow,
+      },
+      "pave-text": {
+        name: "Pavé Text",
+        component: PaveText,
+        code: paveTextCode,
+        css: paveTextCss,
       },
       wednesday: {
         name: "Wednesday",

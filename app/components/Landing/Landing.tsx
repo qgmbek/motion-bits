@@ -10,9 +10,10 @@ import LudwigHover from "../../animations/components/LudwigHover/LudwigHover";
 import SpotlightCard from "../../animations/components/SpotlightCard/SpotlightCard";
 import BlurText from "../../animations/text/BlurText/BlurText";
 import GradientFlow from "../../animations/text/GradientFlow/GradientFlow";
+import PaveText from "../../animations/text/PaveText/PaveText";
 import { useSiteMotion } from "../SiteMotion";
 import { usePageReveals } from "../Reveal/usePageReveals";
-import { CutGem, EtchedDial, RhinestoneTrim, SilverFlare } from "./PreciousDetails";
+import { CutGem, RhinestoneTrim, SilverFlare } from "./PreciousDetails";
 import revealStyles from "../Reveal/Reveal.module.css";
 import styles from "./Landing.module.css";
 
@@ -48,13 +49,13 @@ const colors = [
   { name: "Iris", value: "#b9a1ff" },
   { name: "Ice", value: "#8ee9f3" },
 ];
-const snippet = `import BlurText from "./components/BlurText";
+const snippet = `import PaveText from "./PaveText";
 
 export default function Hello() {
   return (
-    <BlurText>
-      Make it move.
-    </BlurText>
+    <PaveText shimmer tint="#d0ff71">
+      Make a moment.
+    </PaveText>
   );
 }`;
 
@@ -163,8 +164,6 @@ export default function Landing() {
           </div>
 
           <div className={styles.heroStage} data-cursor-quiet>
-            <EtchedDial className={styles.stageDial} orbitClassName={styles.dialDrift} />
-            <div className={styles.stageIndex} aria-hidden="true"><span>FIGURE</span><b>01</b><i /></div>
             <HeroSculpture accent={accent} light={light} />
             <p className={styles.comingSoon}>Animated 3D <span>Components coming soon</span></p>
             <div className={styles.inspector} role="group" aria-label="Sculpture appearance">
@@ -189,6 +188,35 @@ export default function Landing() {
             </div>
           </div>
           <RhinestoneTrim className={styles.heroTrim} />
+        </section>
+
+        <section className={styles.paveSpotlight} aria-labelledby="pave-title">
+          <div className={styles.paveSpotlightAtmosphere} aria-hidden="true" />
+          <div className={styles.paveSpotlightCopy} data-reveal="slide right">
+            <h2 id="pave-title">
+              <span className={styles.copyHeadlineTop}><PaveText tint="#c5d1ca">Give the</PaveText><CutGem className={styles.copyHeadingGem} /></span><br />
+              <em><PaveText shimmer tint="var(--accent, #d0ff71)">headline its light.</PaveText></em>
+            </h2>
+            <RhinestoneTrim className={styles.copyHeadingTrim} />
+            <div className={styles.paveDescriptionWrap}>
+              <CutGem className={styles.copyDescriptionGem} />
+              <p className={styles.paveDescription}>A faceted treatment for the words worth stopping for: launch names, event titles, and the one line a brand should own.</p>
+              <SilverFlare className={styles.copyDescriptionFlare} />
+            </div>
+            <Link href="/collections#pave-text" className={styles.paveLink}>
+              <CutGem className={styles.copyLinkGem} />
+              Explore Pavé Text
+              <SilverFlare className={styles.copyLinkFlare} />
+              <RhinestoneTrim className={styles.copyLinkTrim} />
+              <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+          <div className={styles.paveSpecimen} data-reveal="wipe left" data-reveal-detail>
+            <CutGem className={styles.paveSpecimenGem} />
+            <p className={styles.paveSpecimenType}><span>ALL EYES</span><PaveText shimmer tint="var(--pave-display-tint, #46564f)">ON THIS.</PaveText></p>
+            <RhinestoneTrim className={styles.paveSpecimenTrim} />
+            <SilverFlare className={styles.paveSpecimenFlare} />
+          </div>
         </section>
 
         <section className={styles.showcase} id="explore" aria-labelledby="explore-title">
@@ -235,13 +263,23 @@ export default function Landing() {
             </div>
             <div className={styles.codePreview}>
               <span className={styles.codePreviewText} data-reveal="blur up" data-reveal-step="1" data-reveal-state={codeReplay ? "settled" : undefined}>
-                <span key={codeReplay} className={styles.codePreviewLine} data-replay={codeReplay > 0 || undefined}>Make it move<span>.</span></span>
+                <span key={codeReplay} className={styles.codePreviewLine} data-replay={codeReplay > 0 || undefined}><PaveText shimmer tint="var(--accent, #d0ff71)">Make a moment<span>.</span></PaveText></span>
               </span>
               <button type="button" aria-label="Replay text animation" onClick={() => setCodeReplay((value) => value + 1)}
                 data-reveal="fade left" data-reveal-detail data-reveal-step="2"><RotateCcw size={14} /></button>
             </div>
-            <pre className={styles.code} data-reveal="wipe right" data-reveal-detail data-reveal-step="2"><code><span className={styles.codeLine}><span className={styles.syntaxPurple}>import</span> BlurText <span className={styles.syntaxPurple}>from</span> <span className={styles.syntaxGreen}>{'"./components/BlurText"'}</span>;</span><span className={styles.codeLine}>{" "}</span><span className={styles.codeLine}><span className={styles.syntaxPurple}>export default function</span> <span className={styles.syntaxBlue}>Hello</span>() {"{"}</span><span className={styles.codeLine}>{"  "}<span className={styles.syntaxPurple}>return</span> (</span><span className={styles.codeLine}>{"    "}<span className={styles.syntaxGreen}>{"<BlurText>"}</span></span><span className={styles.codeLine}>{"      Make it move."}</span><span className={styles.codeLine}>{"    "}<span className={styles.syntaxGreen}>{"</BlurText>"}</span></span><span className={styles.codeLine}>{"  );"}</span><span className={styles.codeLine}>{"}"}</span></code></pre>
-            <div className={styles.codeWindowFooter} data-reveal="slide up" data-reveal-detail data-reveal-step="3"><Link href="/collections#blur-text">Get Blur Text</Link></div>
+            <pre className={styles.code} data-reveal="wipe right" data-reveal-detail data-reveal-step="2"><code>
+              <span className={styles.codeLine}><span className={styles.syntaxPurple}>import</span> PaveText <span className={styles.syntaxPurple}>from</span> <span className={styles.syntaxGreen}>{'"./PaveText"'}</span>;</span>
+              <span className={styles.codeLine}>{" "}</span>
+              <span className={styles.codeLine}><span className={styles.syntaxPurple}>export default function</span> <span className={styles.syntaxBlue}>Hello</span>() {"{"}</span>
+              <span className={styles.codeLine}>{"  "}<span className={styles.syntaxPurple}>return</span> (</span>
+              <span className={styles.codeLine}>{"    "}<span className={styles.syntaxGreen}>{'<PaveText shimmer tint="#d0ff71">'}</span></span>
+              <span className={styles.codeLine}>{"      Make a moment."}</span>
+              <span className={styles.codeLine}>{"    "}<span className={styles.syntaxGreen}>{"</PaveText>"}</span></span>
+              <span className={styles.codeLine}>{"  );"}</span>
+              <span className={styles.codeLine}>{"}"}</span>
+            </code></pre>
+            <div className={styles.codeWindowFooter} data-reveal="slide up" data-reveal-detail data-reveal-step="3"><Link href="/collections#pave-text">Get Pavé Text</Link></div>
           </div>
         </section>
 
