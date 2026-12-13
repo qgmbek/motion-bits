@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { RotateCcw, Eye, Code } from "lucide-react";
+import { CutGem, RhinestoneTrim, SilverFlare } from "../components/Landing/PreciousDetails";
 
 import { Sidebar } from "./components/Sidebar/Sidebar";
 import CodePanel from "./components/CodePanel";
@@ -54,7 +55,7 @@ export default function CollectionsPage() {
             <div key={currentSlug} data-reveal="wipe right" data-reveal-detail data-intro>
               <p className={styles.category} data-reveal="fade down" data-reveal-detail>
                 {CategoryIcon && <CategoryIcon size={14} aria-hidden="true" />}
-                {category?.title}
+                {category?.title}<CutGem className={styles.categoryGem} />
               </p>
               <h1 id="component-name">{activeEntry.name}</h1>
             </div>
@@ -72,6 +73,13 @@ export default function CollectionsPage() {
           <div id="component-view" data-cursor-quiet>
             {tab === "demo" ? (
               <div className={styles.preview} data-reveal="wipe down" data-intro data-reveal-step="1">
+                <div className={styles.previewJewels} aria-hidden="true">
+                  <CutGem className={styles.previewGemTop} />
+                  <RhinestoneTrim className={styles.previewTrimTop} />
+                  <RhinestoneTrim className={styles.previewTrimBottom} />
+                  <CutGem className={styles.previewGemBottom} />
+                  <SilverFlare className={styles.previewFlare} />
+                </div>
                 <div className={styles.toolbar}>
                   <span className={styles.previewLabel} data-reveal="fade right" data-reveal-detail>Live preview</span>
                   <button type="button" className={styles.replayButton} onClick={() => setReplayKey((key) => key + 1)}

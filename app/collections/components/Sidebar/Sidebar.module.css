@@ -14,8 +14,10 @@
 }
 
 .head { padding: .875rem; border-bottom: 1px solid var(--line); }
-.titleRow { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .75rem; }
-.titleRow h2 { font-size: .95rem; font-weight: 750; letter-spacing: -.015em; }
+.titleRow { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .75rem; }
+.titleRow h2 { display: flex; align-items: center; gap: .35rem; font-size: .95rem; font-weight: 750; letter-spacing: -.015em; }
+.titleGem { width: .6rem; height: .6rem; opacity: .58; filter: drop-shadow(0 1px 2px #0008); }
+.titleTrim { position: absolute; bottom: -.38rem; left: .05rem; width: 3.9rem; height: auto; opacity: .38; pointer-events: none; }
 
 .search {
   display: flex;
@@ -88,9 +90,25 @@
 .group button:hover { background: #212228; color: #f0eee8; }
 .group button:focus-visible { outline-offset: -2px; }
 .group button[aria-current="true"] {
+  position: relative;
   background: color-mix(in srgb, var(--accent) 9%, #1a1b20);
   box-shadow: inset 2px 0 var(--accent);
   color: var(--accent);
+  padding-right: 1.35rem;
+}
+
+.group button[aria-current="true"]::after {
+  position: absolute;
+  top: 50%;
+  right: .55rem;
+  width: .4rem;
+  height: .4rem;
+  border: 1px solid #f0f1dda8;
+  background: linear-gradient(135deg, #ffffff, var(--accent) 38%, #829278 72%, #e6eadc);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 45%, transparent));
+  transform: translateY(-50%);
+  content: "";
 }
 
 .empty { padding: .75rem .5rem; color: var(--muted); font-size: .8125rem; }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, PanelLeft, Search, X } from "lucide-react";
+import { CutGem, RhinestoneTrim } from "../../../components/Landing/PreciousDetails";
 import { ANIMATIONS, type AnimationSlug } from "../../../animations/registry";
 import styles from "./Sidebar.module.css";
 
@@ -55,7 +56,8 @@ function ComponentList({ currentSlug, onNavigate, query, onSearch, onClose, visi
     <>
       <div className={styles.head}>
         <div className={styles.titleRow} data-reveal={onClose ? undefined : "slide down"} data-reveal-detail>
-          <h2>Components</h2>
+          <h2>Components <CutGem className={styles.titleGem} /></h2>
+          <RhinestoneTrim className={styles.titleTrim} />
           {onClose && (
             <button type="button" className={styles.closeButton} onClick={onClose} aria-label="Close component list">
               <X size={19} aria-hidden="true" />

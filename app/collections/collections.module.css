@@ -6,7 +6,10 @@
   --muted: #a7a5a2;
   --surface: #151519;
   min-height: calc(100svh - 4.5rem);
-  background: radial-gradient(ellipse 55rem 42rem at 76% 20%, #17191f 0%, transparent 95%), #0f0f12;
+  background:
+    radial-gradient(ellipse 55rem 42rem at 76% 20%, #17191f 0%, transparent 95%),
+    radial-gradient(ellipse 26rem 18rem at 5% 84%, #171717 0%, transparent 92%),
+    #0f0f12;
   color: #f0eee8;
   font: 1rem var(--font-manrope), var(--font-red-hat-text), sans-serif;
 }
@@ -46,6 +49,7 @@
 }
 
 .category svg { color: var(--accent); }
+.category .categoryGem { width: .55rem; height: .55rem; margin-left: .05rem; opacity: .55; filter: drop-shadow(0 1px 2px #0008); }
 
 .heading h1 {
   font-size: clamp(2.5rem, 4.5vw, 4.5rem);
@@ -86,11 +90,28 @@
 .switcher button[aria-pressed="true"] svg { color: var(--accent); }
 
 .preview {
+  position: relative;
   border: 1px solid var(--line);
   border-radius: .875rem;
   background: var(--surface);
   box-shadow: 0 24px 60px -44px #000;
 }
+
+.previewJewels {
+  position: absolute;
+  z-index: 2;
+  inset: -.28rem .85rem;
+  opacity: .44;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.previewTrimTop { position: absolute; top: 0; right: .52rem; width: 4.25rem; height: auto; filter: drop-shadow(0 1px 2px #0008); }
+.previewGemTop { position: absolute; top: -.05rem; right: 0; width: .58rem; height: .58rem; filter: drop-shadow(0 1px 2px #0009); }
+.previewTrimBottom { position: absolute; bottom: -.02rem; left: .45rem; width: 3.6rem; height: auto; transform: rotate(180deg); filter: drop-shadow(0 1px 2px #0008); }
+.previewGemBottom { position: absolute; bottom: -.04rem; left: 0; width: .52rem; height: .52rem; transform: rotate(-12deg); filter: drop-shadow(0 1px 2px #0009); }
+.previewFlare { position: absolute; right: .05rem; bottom: .05rem; width: .46rem; height: .46rem; opacity: .7; filter: drop-shadow(0 0 3px #fff8); }
+.preview:hover .previewJewels { opacity: .62; }
 
 .toolbar {
   display: flex;
