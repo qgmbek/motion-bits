@@ -1,8 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function GhostFillButton() {
+  const reducedMotion = useReducedMotion();
   return (
     <div
       style={{
@@ -11,13 +12,14 @@ export default function GhostFillButton() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#0a0a0a",
       }}
     >
       <motion.button
-        initial="rest"
-        whileHover="hover"
-        whileTap={{ scale: 0.98 }}
+        type="button"
+        initial={reducedMotion ? false : "rest"}
+        whileHover={reducedMotion ? undefined : "hover"}
+        whileFocus={reducedMotion ? undefined : "hover"}
+        whileTap={reducedMotion ? undefined : { scale: 0.985 }}
         style={{
           position: "relative",
           overflow: "hidden",

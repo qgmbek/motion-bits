@@ -20,6 +20,7 @@ export default function WordReel({
   const reduce = useReducedMotion();
   const reel = words.filter((word) => word.length > 0);
   const list = reel.length > 0 ? reel : DEFAULT_WORDS;
+  const widestWord = list.reduce((widest, word) => (word.length > widest.length ? word : widest), "");
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -47,16 +48,26 @@ export default function WordReel({
     >
       <span>{children}</span>
       <motion.span
-        layout
         aria-live="polite"
         style={{
           display: "inline-grid",
           overflow: "hidden",
           lineHeight: 1.15,
         }}
-        transition={{ layout: { duration: reduce ? 0 : 0.5, ease: EASE } }}
       >
-        <AnimatePresence mode="popLayout" initial={false}>
+        <span
+          aria-hidden="true"
+          style={{
+            gridArea: "1 / 1",
+            display: "inline-block",
+            visibility: "hidden",
+            whiteSpace: "nowrap",
+            paddingBottom: "0.14em",
+          }}
+        >
+          {widestWord}
+        </span>
+        <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={`${index}-${word}`}
             style={{

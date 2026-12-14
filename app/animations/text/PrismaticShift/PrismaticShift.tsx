@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { useRef } from "react";
 
 type Props = { children?: string };
@@ -29,14 +29,13 @@ function PrismLayer({ children, layer, springX, springY }: {
       position: "absolute", inset: 0, color: layer.color,
       pointerEvents: "none", mixBlendMode: "screen",
       opacity: 0.4, filter: "blur(0.5px)", x, y,
-    }} aria-hidden="true">
+    }}>
       {children}
     </motion.span>
   );
 }
 
 export default function PrismaticShift({ children = "Prismatic" }: Props) {
-  const reducedMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -64,15 +63,13 @@ export default function PrismaticShift({ children = "Prismatic" }: Props) {
   return (
     <motion.div
       ref={ref}
-      aria-label={children}
-      role="text"
-      onPointerMove={reducedMotion ? undefined : onPointerMove}
+      onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       whileHover="hover"
       style={{
         position: "relative",
         display: "inline-block",
-      cursor: reducedMotion ? "default" : "pointer",
+        cursor: "pointer",
       }}
     >
       {colors.map((layer) => (

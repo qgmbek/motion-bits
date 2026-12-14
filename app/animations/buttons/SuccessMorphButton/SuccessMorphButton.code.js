@@ -1,20 +1,29 @@
 const code = `"use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Check, Loader2 } from "lucide-react";
 
 type State = "idle" | "loading" | "success";
 
 export default function SuccessMorphButton() {
   const [state, setState] = useState<State>("idle");
+  const reducedMotion = useReducedMotion();
 
   const handleClick = () => {
     if (state !== "idle") return;
     setState("loading");
-    setTimeout(() => setState("success"), 1200);
-    setTimeout(() => setState("idle"), 2800);
   };
+
+  useEffect(() => {
+    if (state !== "loading") return;
+    const successTimer = window.setTimeout(() => setState("success"), reducedMotion ? 100 : 1000);
+    const resetTimer = window.setTimeout(() => setState("idle"), reducedMotion ? 900 : 2500);
+    return () => {
+      window.clearTimeout(successTimer);
+      window.clearTimeout(resetTimer);
+    };
+  }, [reducedMotion, state]);
 
   return (
     <div
@@ -24,16 +33,19 @@ export default function SuccessMorphButton() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#0a0a0a",
       }}
     >
       <motion.button
+        type="button"
         onClick={handleClick}
+        disabled={state === "loading"}
+        aria-label={state === "idle" ? "Submit" : state === "loading" ? "Submitting" : "Submitted"}
+        aria-busy={state === "loading"}
         animate={{
           width: state === "success" ? 56 : 180,
-          background: state === "success" ? "#22c55e" : "#6366f1",
+          background: state === "success" ? "#267a5f" : "#6558c7",
         }}
-        transition={{ type: "spring", stiffness: 300, damping: 22 }}
+        transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 24 }}
         style={{
           height: 56,
           borderRadius: 999,
@@ -48,7 +60,7 @@ export default function SuccessMorphButton() {
           overflow: "hidden",
         }}
       >
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           {state === "idle" && (
             <motion.span
               key="idle"
@@ -62,10 +74,11 @@ export default function SuccessMorphButton() {
           {state === "loading" && (
             <motion.span
               key="loading"
+              aria-hidden="true"
               initial={{ opacity: 0, rotate: 0 }}
               animate={{ opacity: 1, rotate: 360 }}
               exit={{ opacity: 0 }}
-              transition={{ rotate: { duration: 0.8, repeat: Infinity, ease: "linear" } }}
+              transition={{ rotate: { duration: 0.85, repeat: reducedMotion ? 0 : Infinity, ease: "linear" } }}
               style={{ display: "flex" }}
             >
               <Loader2 size={22} />
@@ -74,6 +87,7 @@ export default function SuccessMorphButton() {
           {state === "success" && (
             <motion.span
               key="success"
+              aria-hidden="true"
               initial={{ opacity: 0, scale: 0.5 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
@@ -86,7 +100,6 @@ export default function SuccessMorphButton() {
       </motion.button>
     </div>
   );
-}
-`;
+}`;
 
 export default code;

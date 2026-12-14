@@ -1,9 +1,10 @@
 const code = `"use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function PlasmaButton() {
+  const reducedMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
 
   return (
@@ -14,14 +15,16 @@ export default function PlasmaButton() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#080008",
       }}
     >
       <motion.button
-        onMouseEnter={() => setIsHovered(true)}
+        type="button"
+        onMouseEnter={() => { if (!reducedMotion) setIsHovered(true); }}
+        onFocus={() => { if (!reducedMotion) setIsHovered(true); }}
         onMouseLeave={() => setIsHovered(false)}
-        whileHover={{ scale: 1.03 }}
-        whileTap={{ scale: 0.97 }}
+        onBlur={() => setIsHovered(false)}
+        whileHover={reducedMotion ? undefined : { scale: 1.02 }}
+        whileTap={reducedMotion ? undefined : { scale: 0.985 }}
         style={{
           position: "relative",
           padding: "22px 52px",
@@ -49,7 +52,7 @@ export default function PlasmaButton() {
                 ]
               : "linear-gradient(135deg, #ff006e, #8338ec, #3a86ff)",
           }}
-          transition={{ duration: 3, repeat: isHovered ? Infinity : 0, ease: "linear" }}
+          transition={{ duration: 3.5, repeat: isHovered && !reducedMotion ? Infinity : 0, ease: "linear" }}
         />
 
         <motion.div
@@ -73,7 +76,7 @@ export default function PlasmaButton() {
                 ]
               : "linear-gradient(135deg, #ff006e, #8338ec, #3a86ff)",
           }}
-          transition={{ duration: 3, repeat: isHovered ? Infinity : 0, ease: "linear" }}
+          transition={{ duration: 3.5, repeat: isHovered && !reducedMotion ? Infinity : 0, ease: "linear" }}
         />
 
         <motion.div
@@ -90,7 +93,7 @@ export default function PlasmaButton() {
             ["--x" as string]: isHovered ? ["20%", "80%", "20%"] : "50%",
             ["--y" as string]: isHovered ? ["20%", "80%", "20%"] : "50%",
           }}
-          transition={{ duration: 2, repeat: isHovered ? Infinity : 0, ease: "easeInOut" }}
+          transition={{ duration: 2.4, repeat: isHovered && !reducedMotion ? Infinity : 0, ease: "easeInOut" }}
         />
 
         <motion.div
@@ -107,7 +110,7 @@ export default function PlasmaButton() {
             ["--x2" as string]: isHovered ? ["80%", "20%", "80%"] : "50%",
             ["--y2" as string]: isHovered ? ["80%", "20%", "80%"] : "50%",
           }}
-          transition={{ duration: 2, repeat: isHovered ? Infinity : 0, ease: "easeInOut", delay: 0.5 }}
+          transition={{ duration: 2.4, repeat: isHovered && !reducedMotion ? Infinity : 0, ease: "easeInOut", delay: 0.5 }}
         />
 
         <motion.div
@@ -124,7 +127,7 @@ export default function PlasmaButton() {
             ["--x3" as string]: isHovered ? ["50%", "50%", "50%"] : "50%",
             ["--y3" as string]: isHovered ? ["20%", "80%", "20%"] : "50%",
           }}
-          transition={{ duration: 2, repeat: isHovered ? Infinity : 0, ease: "easeInOut", delay: 1 }}
+          transition={{ duration: 2.4, repeat: isHovered && !reducedMotion ? Infinity : 0, ease: "easeInOut", delay: 1 }}
         />
 
         <motion.span
@@ -149,7 +152,7 @@ export default function PlasmaButton() {
                 ]
               : "0 0 10px rgba(255, 0, 110, 0.5)",
           }}
-          transition={{ duration: 1.5, repeat: isHovered ? Infinity : 0 }}
+          transition={{ duration: 1.8, repeat: isHovered && !reducedMotion ? Infinity : 0 }}
         >
           Plasma
         </motion.span>
@@ -167,12 +170,11 @@ export default function PlasmaButton() {
             opacity: isHovered ? [0, 1, 0] : 0,
             x: isHovered ? ["-100%", "100%"] : "-100%",
           }}
-          transition={{ duration: 1.5, repeat: isHovered ? Infinity : 0 }}
+          transition={{ duration: 1.5, repeat: isHovered && !reducedMotion ? Infinity : 0 }}
         />
       </motion.button>
     </div>
   );
-}
-`;
+}`;
 
 export default code;

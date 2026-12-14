@@ -36,7 +36,6 @@ import ElasticBounce from "./text/ElasticBounce/ElasticBounce";
 import HologramFlicker from "./text/HologramFlicker/HologramFlicker";
 import ParticleAssemble from "./text/ParticleAssemble/ParticleAssemble";
 import BreathingType from "./text/BreathingType/BreathingType";
-import LiquidCursor from "./text/LiquidCursor/LiquidCursor";
 import ThreeDRotate from "./text/3DRotate/3DRotate";
 import CharacterOrbit from "./text/CharacterOrbit/CharacterOrbit";
 import ChromaticSeparation from "./text/ChromaticSeparation/ChromaticSeparation";
@@ -44,10 +43,8 @@ import InkBleed from "./text/InkBleed/InkBleed";
 import RollingBaseline from "./text/RollingBaseline/RollingBaseline";
 import TextTunnel from "./text/TextTunnel/TextTunnel";
 import TypographyShutter from "./text/TypographyShutter/TypographyShutter";
-import VerticalCascade from "./text/VerticalCascade/VerticalCascade";
 import PrismaticShift from "./text/PrismaticShift/PrismaticShift";
 import TextSlide from "./text/TextSlide/TextSlide";
-import TextGlitch from "./text/TextGlitch/TextGlitch";
 import WordReel from "./text/WordReel/WordReel";
 
 import blurTextCode from "./text/BlurText/BlurText.code";
@@ -85,7 +82,6 @@ import elasticBounceCode from "./text/ElasticBounce/ElasticBounce.code";
 import hologramFlickerCode from "./text/HologramFlicker/HologramFlicker.code";
 import particleAssembleCode from "./text/ParticleAssemble/ParticleAssemble.code";
 import breathingTypeCode from "./text/BreathingType/BreathingType.code";
-import liquidCursorCode from "./text/LiquidCursor/LiquidCursor.code";
 import threeDRotateCode from "./text/3DRotate/3DRotate.code";
 import characterOrbitCode from "./text/CharacterOrbit/CharacterOrbit.code";
 import chromaticSeparationCode from "./text/ChromaticSeparation/ChromaticSeparation.code";
@@ -93,10 +89,8 @@ import inkBleedCode from "./text/InkBleed/InkBleed.code";
 import rollingBaselineCode from "./text/RollingBaseline/RollingBaseline.code";
 import textTunnelCode from "./text/TextTunnel/TextTunnel.code";
 import typographyShutterCode from "./text/TypographyShutter/TypographyShutter.code";
-import verticalCascadeCode from "./text/VerticalCascade/VerticalCascade.code";
 import prismaticShiftCode from "./text/PrismaticShift/PrismaticShift.code.js";
 import textSlideCode from "./text/TextSlide/TextSlide.code.js";
-import textGlitchCode from "./text/TextGlitch/TextGlitch.code.js";
 import wordReelCode from "./text/WordReel/WordReel.code.js";
 
 import CodeGrid from "./components/CodeGrid/CodeGrid";
@@ -158,25 +152,21 @@ import hoverImageSwitchCardCode, { css as hoverImageSwitchCardCss } from "./comp
 import BorderRevealButton from "./buttons/BorderRevealButton/BorderRevealButton";
 import PixelDissolveButton from "./buttons/PixelDissolveButton/PixelDissolveButton";
 import LiquidFillButton from "./buttons/LiquidFillButton/LiquidFillButton";
-import MagneticFieldButton from "./buttons/MagneticFieldButton/MagneticFieldButton";
 import SplitExpandButton from "./buttons/SplitExpandButton/SplitExpandButton";
 import ParticleBurstButton from "./buttons/ParticleBurstButton/ParticleBurstButton";
 import GhostFillButton from "./buttons/GhostFillButton/GhostFillButton";
 import SlideArrowButton from "./buttons/SlideArrowButton/SlideArrowButton";
 import SuccessMorphButton from "./buttons/SuccessMorphButton/SuccessMorphButton";
-import MorphShadeButton from "./buttons/MorphShadeButton/MorphShadeButton";
 import SwingButton from "./buttons/SwingButton/SwingButton";
 import EchoButton from "./buttons/EchoButton/EchoButton";
 import borderRevealButtonCode from "./buttons/BorderRevealButton/BorderRevealButton.code";
 import pixelDissolveButtonCode from "./buttons/PixelDissolveButton/PixelDissolveButton.code";
 import liquidFillButtonCode from "./buttons/LiquidFillButton/LiquidFillButton.code";
-import magneticFieldButtonCode from "./buttons/MagneticFieldButton/MagneticFieldButton.code";
 import splitExpandButtonCode from "./buttons/SplitExpandButton/SplitExpandButton.code";
 import particleBurstButtonCode from "./buttons/ParticleBurstButton/ParticleBurstButton.code";
 import ghostFillButtonCode from "./buttons/GhostFillButton/GhostFillButton.code";
 import slideArrowButtonCode from "./buttons/SlideArrowButton/SlideArrowButton.code";
 import successMorphButtonCode from "./buttons/SuccessMorphButton/SuccessMorphButton.code";
-import morphShadeButtonCode from "./buttons/MorphShadeButton/MorphShadeButton.code.js";
 import swingButtonCode from "./buttons/SwingButton/SwingButton.code.js";
 import echoButtonCode from "./buttons/EchoButton/EchoButton.code.js";
 
@@ -368,11 +358,6 @@ export const ANIMATIONS = {
         component: BreathingType,
         code: breathingTypeCode,
       },
-      "liquid-cursor": {
-        name: "Liquid Cursor",
-        component: LiquidCursor,
-        code: liquidCursorCode,
-      },
       "3d-rotate": {
         name: "3D Rotate",
         component: ThreeDRotate,
@@ -408,11 +393,6 @@ export const ANIMATIONS = {
         component: TypographyShutter,
         code: typographyShutterCode,
       },
-      "vertical-cascade": {
-        name: "Vertical Cascade",
-        component: VerticalCascade,
-        code: verticalCascadeCode,
-      },
       "prismatic-shift": {
         name: "Prismatic Shift",
         component: PrismaticShift,
@@ -422,11 +402,6 @@ export const ANIMATIONS = {
         name: "Text Slide",
         component: TextSlide,
         code: textSlideCode,
-      },
-      "text-glitch": {
-        name: "Text Glitch",
-        component: TextGlitch,
-        code: textGlitchCode,
       },
       "word-reel": {
         name: "Word Reel",
@@ -577,11 +552,6 @@ export const ANIMATIONS = {
         component: LiquidFillButton,
         code: liquidFillButtonCode,
       },
-      "magnetic-field-button": {
-        name: "Magnetic Field Button",
-        component: MagneticFieldButton,
-        code: magneticFieldButtonCode,
-      },
       "split-expand-button": {
         name: "Split Expand Button",
         component: SplitExpandButton,
@@ -606,11 +576,6 @@ export const ANIMATIONS = {
         name: "Success Morph Button",
         component: SuccessMorphButton,
         code: successMorphButtonCode,
-      },
-      "morph-shade-button": {
-        name: "Morph Shade Button",
-        component: MorphShadeButton,
-        code: morphShadeButtonCode,
       },
       "swing-button": {
         name: "Swing Button",

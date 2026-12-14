@@ -1,9 +1,10 @@
 const code = `"use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 export default function SlideArrowButton() {
+  const reducedMotion = useReducedMotion();
   return (
     <div
       style={{
@@ -12,28 +13,30 @@ export default function SlideArrowButton() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#0a0a0a",
       }}
     >
       <motion.button
-        initial="rest"
-        whileHover="hover"
-        whileTap={{ scale: 0.98 }}
+        type="button"
+        initial={reducedMotion ? false : "rest"}
+        whileHover={reducedMotion ? undefined : "hover"}
+        whileFocus={reducedMotion ? undefined : "hover"}
+        whileTap={reducedMotion ? undefined : { scale: 0.985 }}
         style={{
           display: "flex",
           alignItems: "center",
           gap: 12,
           padding: "16px 28px",
           borderRadius: 999,
-          border: "1px solid rgba(255,255,255,0.12)",
-          background: "#111",
-          color: "#fff",
+          border: "1px solid rgba(167,139,250,0.3)",
+          background: "linear-gradient(135deg, #202033, #29263e)",
+          color: "#eeeaff",
+          boxShadow: "0 8px 24px rgba(35, 30, 68, 0.3)",
           fontSize: 15,
           fontWeight: 500,
           cursor: "pointer",
         }}
       >
-        <motion.span variants={{ rest: { x: 0 }, hover: { x: -4 } }}>Get Started</motion.span>
+        <motion.span variants={{ rest: { x: 0 }, hover: { x: -3 } }}>Get Started</motion.span>
         <motion.span
           variants={{
             rest: { x: -8, opacity: 0 },
@@ -46,7 +49,6 @@ export default function SlideArrowButton() {
       </motion.button>
     </div>
   );
-}
-`;
+}`;
 
 export default code;

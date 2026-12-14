@@ -43,8 +43,8 @@ export default function BlueprintWireframe({
         whileInView={reducedMotion ? undefined : { strokeDashoffset: 0 }}
         viewport={{ once: true }}
         transition={{
-          duration: 1.65,
-          ease: [0.22, 1, 0.36, 1],
+          duration: 2,
+          ease: "easeInOut",
         }}
       >
         {text}
@@ -66,9 +66,9 @@ export default function BlueprintWireframe({
         whileInView={reducedMotion ? undefined : { opacity: 1 }}
         viewport={{ once: true }}
         transition={{
-          delay: 1.55,
-          duration: 0.55,
-          ease: [0.22, 1, 0.36, 1],
+          delay: 1.9,
+          duration: 0.8,
+          ease: "easeOut",
         }}
       >
         {text}

@@ -1,28 +1,31 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const ECHOES = [
-  { color: "rgba(129, 140, 248, 0.8)", delay: 0 },
-  { color: "rgba(34, 211, 238, 0.6)", delay: 0.18 },
+  { color: "rgba(167, 139, 250, 0.78)", delay: 0 },
+  { color: "rgba(110, 231, 183, 0.58)", delay: 0.18 },
 ];
 
 export default function EchoButton() {
+  const reducedMotion = useReducedMotion();
   return (
     <div
       style={{
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        height: "100vh",
+        minHeight: "var(--preview-content-height, 100vh)",
       }}
     >
       <motion.button
-        initial="initial"
-        whileHover="hover"
-        whileTap={{ scale: 0.98 }}
+        type="button"
+        initial={reducedMotion ? false : "initial"}
+        whileHover={reducedMotion ? undefined : "hover"}
+        whileFocus={reducedMotion ? undefined : "hover"}
+        whileTap={reducedMotion ? undefined : { scale: 0.985 }}
         style={{
           position: "relative",
           width: 260,
@@ -42,7 +45,7 @@ export default function EchoButton() {
                 opacity: [0.55, 0],
                 scale: [1, 1.16],
                 transition: {
-                  duration: 0.8,
+                  duration: 0.65,
                   delay: echo.delay,
                   ease: EASE,
                 },
@@ -61,12 +64,12 @@ export default function EchoButton() {
         <motion.span
           variants={{
             initial: {
-              backgroundColor: "rgba(20, 20, 25, 0)",
-              boxShadow: "inset 0 0 0 1px rgba(230, 230, 230, 0.16)",
+              backgroundColor: "rgba(139, 124, 246, 0.06)",
+              boxShadow: "inset 0 0 0 1px rgba(196, 181, 253, 0.3)",
             },
             hover: {
-              backgroundColor: "rgba(99, 102, 241, 0.12)",
-              boxShadow: "inset 0 0 0 1px rgba(230, 230, 230, 0.35)",
+              backgroundColor: "rgba(139, 124, 246, 0.16)",
+              boxShadow: "inset 0 0 0 1px rgba(221, 214, 254, 0.52), 0 0 28px rgba(139, 124, 246, 0.16)",
               transition: { duration: 0.35, ease: EASE },
             },
           }}
@@ -81,7 +84,7 @@ export default function EchoButton() {
         >
           <motion.span
             variants={{
-              initial: { color: "#e6e6e6" },
+              initial: { color: "#eeeaff" },
               hover: {
                 color: "#ffffff",
                 transition: { delay: 0.1, duration: 0.3 },

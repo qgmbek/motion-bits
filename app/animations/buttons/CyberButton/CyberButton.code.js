@@ -1,13 +1,15 @@
 const code = `"use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 export default function CyberButton() {
+  const reducedMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
   const [glitchIndex, setGlitchIndex] = useState(0);
 
   const handleHover = () => {
+    if (reducedMotion) return;
     setIsHovered(true);
     setGlitchIndex(Math.floor(Math.random() * 3));
   };
@@ -20,14 +22,16 @@ export default function CyberButton() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#0a0a0f",
       }}
     >
       <motion.button
+        type="button"
         onMouseEnter={handleHover}
+        onFocus={handleHover}
         onMouseLeave={() => setIsHovered(false)}
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
+        onBlur={() => setIsHovered(false)}
+        whileHover={reducedMotion ? undefined : { scale: 1.015 }}
+        whileTap={reducedMotion ? undefined : { scale: 0.99 }}
         style={{
           position: "relative",
           padding: "20px 48px",
@@ -54,13 +58,13 @@ export default function CyberButton() {
                 ]
               : "none",
           }}
-          transition={{ duration: 0.5, repeat: isHovered ? Infinity : 0 }}
+          transition={{ duration: 0.7, repeat: isHovered && !reducedMotion ? Infinity : 0 }}
         />
 
         <AnimatePresence>
           {isHovered && (
             <>
-              <motion.div
+              {!reducedMotion && <motion.div
                 key="glitch1"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: [0, 1, 0] }}
@@ -73,8 +77,8 @@ export default function CyberButton() {
                   borderRadius: 4,
                   transform: \`translate(\${glitchIndex * 2}px, \${glitchIndex * -1}px)\`,
                 }}
-              />
-              <motion.div
+              />}
+              {!reducedMotion && <motion.div
                 key="glitch2"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: [0, 1, 0] }}
@@ -87,7 +91,7 @@ export default function CyberButton() {
                   borderRadius: 4,
                   transform: \`translate(\${glitchIndex * -2}px, \${glitchIndex * 1}px)\`,
                 }}
-              />
+              />}
             </>
           )}
         </AnimatePresence>
@@ -115,7 +119,7 @@ export default function CyberButton() {
                 }
               : {}
           }
-          transition={{ duration: 0.3, repeat: isHovered ? Infinity : 0 }}
+          transition={{ duration: 0.6, repeat: isHovered && !reducedMotion ? Infinity : 0 }}
         >
           CYBER
         </motion.span>
@@ -134,12 +138,11 @@ export default function CyberButton() {
           animate={{
             backgroundPosition: isHovered ? ["0% 50%", "100% 50%"] : "0% 50%",
           }}
-          transition={{ duration: 2, repeat: isHovered ? Infinity : 0, ease: "linear" }}
+          transition={{ duration: 2.5, repeat: isHovered && !reducedMotion ? Infinity : 0, ease: "linear" }}
         />
       </motion.button>
     </div>
   );
-}
-`;
+}`;
 
 export default code;

@@ -1,8 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function SplitExpandButton() {
+  const reducedMotion = useReducedMotion();
   return (
     <div
       style={{
@@ -14,9 +15,11 @@ export default function SplitExpandButton() {
       }}
     >
       <motion.button
-        initial="rest"
-        whileHover="hover"
-        whileTap={{ scale: 0.98 }}
+        type="button"
+        initial={reducedMotion ? false : "rest"}
+        whileHover={reducedMotion ? undefined : "hover"}
+        whileFocus={reducedMotion ? undefined : "hover"}
+        whileTap={reducedMotion ? undefined : { scale: 0.985 }}
         style={{
           position: "relative",
           padding: "16px 36px",

@@ -33,7 +33,6 @@ import elasticBounceCode from "./text/ElasticBounce/ElasticBounce.code";
 import hologramFlickerCode from "./text/HologramFlicker/HologramFlicker.code";
 import particleAssembleCode from "./text/ParticleAssemble/ParticleAssemble.code";
 import breathingTypeCode from "./text/BreathingType/BreathingType.code";
-import liquidCursorCode from "./text/LiquidCursor/LiquidCursor.code";
 import threeDRotateCode from "./text/3DRotate/3DRotate.code";
 import characterOrbitCode from "./text/CharacterOrbit/CharacterOrbit.code";
 import chromaticSeparationCode from "./text/ChromaticSeparation/ChromaticSeparation.code";
@@ -41,10 +40,8 @@ import inkBleedCode from "./text/InkBleed/InkBleed.code";
 import rollingBaselineCode from "./text/RollingBaseline/RollingBaseline.code";
 import textTunnelCode from "./text/TextTunnel/TextTunnel.code";
 import typographyShutterCode from "./text/TypographyShutter/TypographyShutter.code";
-import verticalCascadeCode from "./text/VerticalCascade/VerticalCascade.code";
 import prismaticShiftCode from "./text/PrismaticShift/PrismaticShift.code.js";
 import textSlideCode from "./text/TextSlide/TextSlide.code.js";
-import textGlitchCode from "./text/TextGlitch/TextGlitch.code.js";
 import wordReelCode from "./text/WordReel/WordReel.code.js";
 import codegrid, { css as codegridCss } from "./components/CodeGrid/CodeGrid.code";
 import borderShard, { css as borderShardCss } from "./components/BorderShard/BorderShard.code";
@@ -70,13 +67,11 @@ import hoverImageSwitchCardCode, { css as hoverImageSwitchCardCss } from "./comp
 import borderRevealButtonCode from "./buttons/BorderRevealButton/BorderRevealButton.code";
 import pixelDissolveButtonCode from "./buttons/PixelDissolveButton/PixelDissolveButton.code";
 import liquidFillButtonCode from "./buttons/LiquidFillButton/LiquidFillButton.code";
-import magneticFieldButtonCode from "./buttons/MagneticFieldButton/MagneticFieldButton.code";
 import splitExpandButtonCode from "./buttons/SplitExpandButton/SplitExpandButton.code";
 import particleBurstButtonCode from "./buttons/ParticleBurstButton/ParticleBurstButton.code";
 import ghostFillButtonCode from "./buttons/GhostFillButton/GhostFillButton.code";
 import slideArrowButtonCode from "./buttons/SlideArrowButton/SlideArrowButton.code";
 import successMorphButtonCode from "./buttons/SuccessMorphButton/SuccessMorphButton.code";
-import morphShadeButtonCode from "./buttons/MorphShadeButton/MorphShadeButton.code.js";
 import swingButtonCode from "./buttons/SwingButton/SwingButton.code.js";
 import echoButtonCode from "./buttons/EchoButton/EchoButton.code.js";
 
@@ -121,7 +116,6 @@ export const ANIMATION_SNIPPETS = {
   "hologram-flicker": { code: hologramFlickerCode },
   "particle-assemble": { code: particleAssembleCode },
   "breathing-type": { code: breathingTypeCode },
-  "liquid-cursor": { code: liquidCursorCode },
   "3d-rotate": { code: threeDRotateCode },
   "character-orbit": { code: characterOrbitCode },
   "chromatic-separation": { code: chromaticSeparationCode },
@@ -129,10 +123,8 @@ export const ANIMATION_SNIPPETS = {
   "rolling-baseline": { code: rollingBaselineCode },
   "text-tunnel": { code: textTunnelCode },
   "typography-shutter": { code: typographyShutterCode },
-  "vertical-cascade": { code: verticalCascadeCode },
   "prismatic-shift": { code: prismaticShiftCode },
   "text-slide": { code: textSlideCode },
-  "text-glitch": { code: textGlitchCode },
   "word-reel": { code: wordReelCode },
   "code-grid": { code: codegrid, css: codegridCss },
   "border-shard": { code: borderShard, css: borderShardCss },
@@ -158,13 +150,11 @@ export const ANIMATION_SNIPPETS = {
   "border-reveal-button": { code: borderRevealButtonCode },
   "pixel-dissolve-button": { code: pixelDissolveButtonCode },
   "liquid-fill-button": { code: liquidFillButtonCode },
-  "magnetic-field-button": { code: magneticFieldButtonCode },
   "split-expand-button": { code: splitExpandButtonCode },
   "particle-burst-button": { code: particleBurstButtonCode },
   "ghost-fill-button": { code: ghostFillButtonCode },
   "slide-arrow-button": { code: slideArrowButtonCode },
   "success-morph-button": { code: successMorphButtonCode },
-  "morph-shade-button": { code: morphShadeButtonCode },
   "swing-button": { code: swingButtonCode },
   "echo-button": { code: echoButtonCode },
 } satisfies Record<string, AnimationSnippet>;

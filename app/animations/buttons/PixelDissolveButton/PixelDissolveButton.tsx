@@ -1,16 +1,16 @@
 "use client";
 
-import { motion, useAnimation } from "framer-motion";
-import { useState } from "react";
+import { motion, useAnimation, useReducedMotion } from "framer-motion";
 
 export default function PixelDissolveButton() {
+  const reducedMotion = useReducedMotion();
   const controls = useAnimation();
-  const [isHover, setIsHover] = useState(false);
 
   const gridSize = 6;
   const total = gridSize * gridSize;
 
   const handleClick = async () => {
+    if (reducedMotion) return;
     await controls.start("collapse");
     await controls.start("initial");
   };
@@ -18,19 +18,26 @@ export default function PixelDissolveButton() {
   return (
     <div
       style={{
-        height: "100vh",
+        minHeight: "var(--preview-content-height, 100vh)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
       }}
     >
       <motion.button
+        type="button"
         onHoverStart={() => {
-          setIsHover(true);
+          if (reducedMotion) return;
           controls.start("hover");
         }}
         onHoverEnd={() => {
-          setIsHover(false);
+          controls.start("initial");
+        }}
+        onFocus={() => {
+          if (reducedMotion) return;
+          controls.start("hover");
+        }}
+        onBlur={() => {
           controls.start("initial");
         }}
         onClick={handleClick}
@@ -40,8 +47,6 @@ export default function PixelDissolveButton() {
           fontSize: "18px",
           letterSpacing: "0.15em",
           textTransform: "uppercase",
-          background: "transparent",
-          color: "#3d0093",
           border: "1px solid rgba(255,255,255,0.2)",
           overflow: "hidden",
           cursor: "pointer",
@@ -51,6 +56,7 @@ export default function PixelDissolveButton() {
         Pixel Dissolve
         {/* Pixels */}
         <div
+          aria-hidden="true"
           style={{
             position: "absolute",
             inset: 0,
@@ -73,7 +79,7 @@ export default function PixelDissolveButton() {
                   opacity: 1,
                   scale: 1,
                   transition: {
-                    delay: Math.random() * 0.15,
+                  delay: ((i * 37) % 7) * 0.018,
                     duration: 0.25,
                     ease: [0.16, 1, 0.3, 1],
                   },
@@ -82,17 +88,15 @@ export default function PixelDissolveButton() {
                   opacity: 0,
                   scale: 0,
                   transition: {
-                    delay: Math.random() * 0.1,
+                  delay: ((i * 19) % 5) * 0.012,
                     duration: 0.2,
                   },
                 }),
               }}
               initial="initial"
-              animate={controls}
+              animate={reducedMotion ? "initial" : controls}
               style={{
-                background: isHover
-                  ? "rgba(77, 255, 86, 0.6)"
-                  : "rgba(77, 255, 86, 0.6)",
+                background: "rgba(167, 139, 250, 0.56)",
                 zIndex: -1,
               }}
             />

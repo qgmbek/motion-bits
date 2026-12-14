@@ -1,8 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function BorderRevealButton() {
+  const reducedMotion = useReducedMotion();
   const width = 300;
   const height = 64;
   const strokeWidth = 2;
@@ -16,13 +17,15 @@ export default function BorderRevealButton() {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        height: "100vh",
+        minHeight: "var(--preview-content-height, 100vh)",
       }}
     >
       <motion.button
-        initial="initial"
-        whileHover="hover"
-        whileTap={{ scale: 0.98 }}
+        type="button"
+        initial={reducedMotion ? false : "initial"}
+        whileHover={reducedMotion ? undefined : "hover"}
+        whileFocus={reducedMotion ? undefined : "hover"}
+        whileTap={reducedMotion ? undefined : { scale: 0.985 }}
         style={{
           position: "relative",
           width: width,
@@ -55,7 +58,7 @@ export default function BorderRevealButton() {
             stroke="#e6e6e6"
             strokeWidth={strokeWidth}
             strokeDasharray={perimeter}
-            strokeDashoffset={perimeter}
+            strokeDashoffset={reducedMotion ? 0 : perimeter}
             variants={{
               hover: {
                 strokeDashoffset: 0,
@@ -79,8 +82,8 @@ export default function BorderRevealButton() {
               opacity: 1,
               y: 0,
               transition: {
-                delay: 0.75,
-                duration: 0.2,
+                delay: 0.48,
+                duration: 0.32,
                 ease: "easeOut",
               },
             },

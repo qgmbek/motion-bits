@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { useRef } from "react";
 
 export default function HologramButton() {
+  const reducedMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
   const ref = useRef<HTMLButtonElement>(null);
   const mouseX = useMotionValue(0);
@@ -17,6 +18,7 @@ export default function HologramButton() {
   const rotateY = useTransform(springX, [-100, 100], [-10, 10]);
 
   const handleMove = (e: React.MouseEvent) => {
+    if (reducedMotion) return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     const centerX = rect.width / 2;
@@ -39,17 +41,19 @@ export default function HologramButton() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#030305",
         perspective: 1000,
       }}
     >
       <motion.button
         ref={ref}
+        type="button"
         onMouseMove={handleMove}
-        onMouseEnter={() => setIsHovered(true)}
+        onMouseEnter={() => { if (!reducedMotion) setIsHovered(true); }}
+        onFocus={() => { if (!reducedMotion) setIsHovered(true); }}
         onMouseLeave={handleLeave}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
+        onBlur={handleLeave}
+        whileHover={reducedMotion ? undefined : { scale: 1.025 }}
+        whileTap={reducedMotion ? undefined : { scale: 0.985 }}
         style={{
           position: "relative",
           padding: "24px 56px",
@@ -77,7 +81,7 @@ export default function HologramButton() {
               ? ["rgba(0, 200, 255, 0.3)", "rgba(0, 200, 255, 0.8)", "rgba(0, 200, 255, 0.3)"]
               : "rgba(0, 200, 255, 0.3)",
           }}
-          transition={{ duration: 2, repeat: isHovered ? Infinity : 0 }}
+          transition={{ duration: 2.4, repeat: isHovered && !reducedMotion ? Infinity : 0 }}
         />
 
         <motion.div
@@ -93,7 +97,7 @@ export default function HologramButton() {
             opacity: isHovered ? [0, 0.5, 0] : 0,
             scale: isHovered ? [1, 1.1, 1] : 1,
           }}
-          transition={{ duration: 1.5, repeat: isHovered ? Infinity : 0 }}
+          transition={{ duration: 1.8, repeat: isHovered && !reducedMotion ? Infinity : 0 }}
         />
 
         <motion.div
@@ -109,7 +113,7 @@ export default function HologramButton() {
             opacity: isHovered ? [0, 0.3, 0] : 0,
             scale: isHovered ? [1, 1.2, 1] : 1,
           }}
-          transition={{ duration: 1.5, repeat: isHovered ? Infinity : 0, delay: 0.2 }}
+          transition={{ duration: 1.8, repeat: isHovered && !reducedMotion ? Infinity : 0, delay: 0.2 }}
         />
 
         <motion.span
@@ -135,7 +139,7 @@ export default function HologramButton() {
                 ]
               : "0 0 10px rgba(0, 200, 255, 0.5)",
           }}
-          transition={{ duration: 1.5, repeat: isHovered ? Infinity : 0 }}
+          transition={{ duration: 1.8, repeat: isHovered && !reducedMotion ? Infinity : 0 }}
         >
           Hologram
         </motion.span>
@@ -157,7 +161,7 @@ export default function HologramButton() {
             opacity: isHovered ? [0, 0.8, 0] : 0,
             scale: isHovered ? [0.8, 1.2, 0.8] : 0.8,
           }}
-          transition={{ duration: 2, repeat: isHovered ? Infinity : 0 }}
+          transition={{ duration: 2.4, repeat: isHovered && !reducedMotion ? Infinity : 0 }}
         />
 
         <motion.div
@@ -172,7 +176,7 @@ export default function HologramButton() {
             opacity: isHovered ? [0, 0.3, 0] : 0,
             y: isHovered ? ["-100%", "100%"] : "-100%",
           }}
-          transition={{ duration: 1.5, repeat: isHovered ? Infinity : 0 }}
+          transition={{ duration: 1.8, repeat: isHovered && !reducedMotion ? Infinity : 0 }}
         />
       </motion.button>
     </div>
