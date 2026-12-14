@@ -1,24 +1,27 @@
 "use client";
 
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type WednesdayProps = {
   children?: ReactNode;
 };
 
 export default function Wednesday({ children = "Wednesday" }: WednesdayProps) {
+  const reducedMotion = useReducedMotion();
   const text = typeof children === "string" ? children : "Wednesday";
   return (
     <motion.div
-      initial={{
+      aria-label={text}
+      role="text"
+      initial={reducedMotion ? false : {
         opacity: 0,
         y: 80,
         letterSpacing: "0.6em",
         color: "#000000",
         textShadow: "0 0 25px rgba(0, 0, 0, 0.6)",
       }}
-      whileInView={{
+      whileInView={reducedMotion ? undefined : {
         opacity: 1,
         y: 0,
         letterSpacing: "0.15em",
@@ -27,7 +30,7 @@ export default function Wednesday({ children = "Wednesday" }: WednesdayProps) {
       }}
       viewport={{ once: true }}
       transition={{
-        duration: 2.8,
+        duration: 1.4,
         ease: [0.16, 1, 0.3, 1],
       }}
       style={{
@@ -40,10 +43,11 @@ export default function Wednesday({ children = "Wednesday" }: WednesdayProps) {
     >
       {text}
       <motion.span
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
+        aria-hidden="true"
+        initial={reducedMotion ? false : { scaleX: 0 }}
+        whileInView={reducedMotion ? undefined : { scaleX: 1 }}
         viewport={{ once: true }}
-        transition={{ delay: 1.2, duration: 1.2, ease: "easeOut" }}
+        transition={{ delay: 0.7, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         style={{
           position: "absolute",
           left: "10%",

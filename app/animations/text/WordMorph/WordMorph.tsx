@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode, useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 const WORDS = ["Good", "Bad", "Devil", "Doom", "Hell", "Angel"];
 
@@ -16,17 +16,19 @@ export default function WordMorph({ children }: WordMorphProps) {
   const words =
     typeof children === "string" && children.trim().length ? [children] : WORDS;
   const [index, setIndex] = useState(0);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    if (reducedMotion || words.length < 2) return;
+    const interval = window.setInterval(() => {
       setIndex((prev) => (prev + 1) % words.length);
     }, 3000);
 
-    return () => clearInterval(interval);
-  }, [words.length]);
+    return () => window.clearInterval(interval);
+  }, [reducedMotion, words.length]);
 
   const getCharacters = (word: string) => {
-    const chars = word.split("");
+    const chars = Array.from(word);
     const charCounts: Record<string, number> = {};
 
     return chars.map((char, i) => {
@@ -45,7 +47,9 @@ export default function WordMorph({ children }: WordMorphProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
+      aria-label={words[index]}
+      role="text"
+      initial={reducedMotion ? false : { opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
       style={{
@@ -56,7 +60,7 @@ export default function WordMorph({ children }: WordMorphProps) {
         zIndex: 10,
       }}
     >
-      <span
+      <span aria-hidden="true"
         style={{
           position: "absolute",
           width: "1px",
@@ -76,8 +80,9 @@ export default function WordMorph({ children }: WordMorphProps) {
         {characters.map((item) => (
           <motion.span
             key={item.id}
+            aria-hidden="true"
             layoutId={item.id}
-            initial={{
+            initial={reducedMotion ? false : {
               opacity: 0,
               y: 50,
               filter: "blur(10px)",
@@ -89,21 +94,21 @@ export default function WordMorph({ children }: WordMorphProps) {
               filter: "blur(0px)",
               scale: 1,
             }}
-            exit={{
+            exit={reducedMotion ? { opacity: 0 } : {
               opacity: 0,
               y: -50,
               filter: "blur(10px)",
               scale: 0.5,
             }}
             transition={{
-              duration: TRANSITION_DURATION,
+              duration: reducedMotion ? 0 : TRANSITION_DURATION,
               ease: [0.32, 0.72, 0, 1],
               delay: item.index * STAGGER_DELAY,
             }}
             style={{
               display: "inline-block",
               position: "relative",
-              willChange: "transform, opacity, filter",
+              willChange: reducedMotion ? undefined : "transform, opacity, filter",
             }}
           >
             {item.char}

@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type GlitchStabilizeProps = {
   children?: ReactNode;
@@ -12,20 +12,23 @@ export default function GlitchStabilize({
 }: GlitchStabilizeProps) {
   const text =
     typeof children === "string" ? children : "Glitch Stabilize";
+  const reducedMotion = useReducedMotion();
   return (
     <motion.div
-      initial="glitch"
+      aria-label={text}
+      role="text"
+      initial={reducedMotion ? false : "glitch"}
       animate="stable"
       variants={{
         glitch: {
-          x: [0, -25, 30, -20, 20, -10, 10, 0],
-          y: [0, 15, -15, 10, -10, 6, -6, 0],
-          scale: [1, 1.05, 0.95, 1.02, 0.98, 1],
-          skewX: [0, -12, 12, -6, 6, 0],
-          opacity: [1, 0.3, 1, 0.2, 1, 0.6, 1],
-          filter: ["blur(6px)", "blur(0px)", "blur(4px)", "blur(0px)"],
+          x: [0, -14, 17, -10, 8, -3, 0],
+          y: [0, 8, -8, 5, -4, 0],
+          scale: [1, 1.025, 0.98, 1.01, 1],
+          skewX: [0, -6, 7, -3, 3, 0],
+          opacity: [1, 0.45, 1, 0.55, 1],
+          filter: ["blur(4px)", "blur(0px)", "blur(2px)", "blur(0px)"],
           transition: {
-            duration: 1.6,
+            duration: 1.15,
             ease: "linear",
           },
         },
@@ -44,16 +47,16 @@ export default function GlitchStabilize({
       }}
       style={{
         position: "relative",
-        fontSize: "80px",
+        fontSize: "clamp(2.5rem, 10vw, 5rem)",
         fontWeight: 600,
         letterSpacing: "-0.05em",
       }}
     >
       {/* RED SLICE */}
       <motion.span
-        aria-hidden
-        initial={{ x: -40 }}
-        animate={{
+        initial={reducedMotion ? false : { x: -40 }}
+        aria-hidden="true"
+        animate={reducedMotion ? { x: 0, opacity: 0 } : {
           x: [-40, 20, -30, 0],
           clipPath: [
             "inset(0 0 70% 0)",
@@ -75,9 +78,9 @@ export default function GlitchStabilize({
 
       {/* BLUE SLICE */}
       <motion.span
-        aria-hidden
-        initial={{ x: 40 }}
-        animate={{
+        initial={reducedMotion ? false : { x: 40 }}
+        aria-hidden="true"
+        animate={reducedMotion ? { x: 0, opacity: 0 } : {
           x: [40, -20, 30, 0],
           clipPath: [
             "inset(50% 0 0 0)",
@@ -99,8 +102,8 @@ export default function GlitchStabilize({
 
       {/* GREEN TELEPORT FLICKER */}
       <motion.span
-        aria-hidden
-        animate={{
+        aria-hidden="true"
+        animate={reducedMotion ? { opacity: 0 } : {
           opacity: [0, 1, 0, 1, 0],
           x: [0, -20, 20, -10, 0],
           y: [0, 10, -10, 0],
@@ -121,7 +124,8 @@ export default function GlitchStabilize({
 
       {/* FINAL TEXT */}
       <motion.span
-        initial={{ opacity: 0 }}
+        aria-hidden="true"
+        initial={reducedMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.7, duration: 0.2 }}
         style={{

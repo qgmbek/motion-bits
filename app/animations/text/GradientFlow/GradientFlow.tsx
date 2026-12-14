@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type Direction = "left" | "right" | "up" | "down";
 
@@ -20,6 +20,7 @@ export default function GradientFlow({
   playing,
   children,
 }: GradientFlowProps) {
+  const reducedMotion = useReducedMotion();
   const displayText = typeof children === "string" ? children : text;
   const directionMap: Record<Direction, string[]> = {
     right: ["0%", "200%"],
@@ -40,13 +41,13 @@ export default function GradientFlow({
 
   return (
     <motion.div
-      whileInView={playing === undefined ? backgroundPosition : undefined}
-      animate={playing ? backgroundPosition : undefined}
+      whileInView={playing === undefined && !reducedMotion ? backgroundPosition : undefined}
+      animate={playing && !reducedMotion ? backgroundPosition : undefined}
       viewport={{ once: true }}
       transition={{
         duration: speed,
         ease: "linear",
-        repeat: playing === undefined ? Infinity : 0,
+        repeat: playing === undefined && !reducedMotion ? Infinity : 0,
       }}
       style={{
         letterSpacing: "-0.04em",

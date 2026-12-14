@@ -8,25 +8,26 @@ type PerWordHoverProps = {
 
 export default function PerWordHover({ children = "Per Word Hover" }: PerWordHoverProps) {
   const text = typeof children === "string" ? children : "Per Word Hover";
+  const words = text.trim().split(/\\s+/u).filter(Boolean);
 
   return (
-    <div>
-      {text.split(" ").map((word, wi) => (
+    <div aria-label={text} role="text" style={{ display: "inline-flex", flexWrap: "wrap", columnGap: "0.32em", rowGap: "0.12em" }}>
+      {words.map((word, wi) => (
         <motion.span
           key={wi}
-          style={{ marginRight: "1.2rem" }}
+          aria-hidden="true"
+          style={{ display: "inline-block" }}
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.02 }}
-          whileHover={{ scale: 1.04, color: "rgb(208, 0, 255)" }}
+          transition={{ delay: Math.min(wi * 0.045, 0.25), duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          whileHover={{ y: -2, scale: 1.025, color: "rgb(208, 0, 255)" }}
         >
           {word}
         </motion.span>
       ))}
     </div>
   );
-}
-`;
+}`;
 
 export default code;

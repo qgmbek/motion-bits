@@ -11,25 +11,27 @@ export default function PerLetterHover({
 }: PerLetterHoverProps) {
   const text =
     typeof children === "string" ? children : "Per Letter Hover";
+  const characters = Array.from(text);
 
   return (
-    <div>
-      {text.split("").map((char, i) => (
+    <div aria-label={text} role="text">
+      {characters.map((char, i) => (
         <motion.span
           key={i}
+          aria-hidden="true"
           style={{
             display: "inline-block",
             cursor: "pointer",
-            marginRight: char === " " ? "0.5rem" : "0",
+            marginRight: char === " " ? "0.24em" : "0",
           }}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.1 + i * 0.01, duration: 0.2 }}
+          transition={{ delay: Math.min(i * 0.018, 0.55), duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
           whileHover={{
-            scale: 1.1,
-            y: -3,
-            textShadow: "0 0 20px currentColor",
+            scale: 1.06,
+            y: -2,
+            textShadow: "0 0 14px currentColor",
           }}
         >
           {char === " " ? "\\u00A0" : char}
@@ -37,7 +39,6 @@ export default function PerLetterHover({
       ))}
     </div>
   );
-}
-`;
+}`;
 
 export default code;

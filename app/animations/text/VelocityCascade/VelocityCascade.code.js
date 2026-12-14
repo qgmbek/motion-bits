@@ -1,7 +1,7 @@
 const code = `"use client";
 
 import { useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { useRef } from "react";
 
 type Props = { children?: string };
@@ -37,6 +37,7 @@ function CascadeLetter({ letter, index, springX, springY, isHovered }: {
 }
 
 export default function VelocityCascade({ children = "Velocity Cascade" }: Props) {
+  const reducedMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
@@ -46,6 +47,7 @@ export default function VelocityCascade({ children = "Velocity Cascade" }: Props
   const springY = useSpring(mouseY, { stiffness: 300, damping: 30 });
 
   const handleMove = (e: React.MouseEvent) => {
+    if (reducedMotion) return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     const centerX = rect.width / 2;
@@ -60,7 +62,7 @@ export default function VelocityCascade({ children = "Velocity Cascade" }: Props
     mouseY.set(0);
   };
 
-  const letters = children.split("");
+  const letters = Array.from(children);
 
   return (
     <div
@@ -76,8 +78,13 @@ export default function VelocityCascade({ children = "Velocity Cascade" }: Props
     >
       <motion.div
         ref={ref}
+        tabIndex={0}
+        onFocus={() => { if (!reducedMotion) setIsHovered(true); }}
+        onBlur={handleLeave}
+        aria-label={children}
+        role="text"
         onMouseMove={handleMove}
-        onMouseEnter={() => setIsHovered(true)}
+        onMouseEnter={() => { if (!reducedMotion) setIsHovered(true); }}
         onMouseLeave={handleLeave}
         style={{
           position: "relative",
@@ -118,12 +125,11 @@ export default function VelocityCascade({ children = "Velocity Cascade" }: Props
             opacity: isHovered ? [0, 1, 0] : 0,
             scaleX: isHovered ? [0, 1, 0] : 0,
           }}
-          transition={{ duration: 0.6, repeat: isHovered ? Infinity : 0 }}
+          transition={{ duration: 0.6, repeat: isHovered && !reducedMotion ? Infinity : 0 }}
         />
       </motion.div>
     </div>
   );
-}
-`;
+}`;
 
 export default code;

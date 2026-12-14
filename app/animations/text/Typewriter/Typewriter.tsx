@@ -1,7 +1,7 @@
 /* eslint-disable prefer-const */
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 type BackspaceMode = "none" | "word" | "full" | "smart";
@@ -17,7 +17,9 @@ const PHRASES = [
 ];
 
 export default function Typewriter({ array }: TypewriterProps) {
-  const phrases = array ?? PHRASES;
+  const suppliedPhrases = array?.filter((phrase) => phrase.trim().length > 0) ?? PHRASES;
+  const phrases = suppliedPhrases.length ? suppliedPhrases : PHRASES;
+  const reducedMotion = useReducedMotion();
 
   const [display, setDisplay] = useState("");
   const [cursor, setCursor] = useState(true);
@@ -30,9 +32,13 @@ export default function Typewriter({ array }: TypewriterProps) {
 
   /* Cursor blink */
   useEffect(() => {
+    if (reducedMotion) {
+      setCursor(false);
+      return;
+    }
     const blink = setInterval(() => setCursor((c) => !c), 500);
     return () => clearInterval(blink);
-  }, []);
+  }, [reducedMotion]);
 
   /* Detect when element is in viewport */
   useEffect(() => {
@@ -53,35 +59,42 @@ export default function Typewriter({ array }: TypewriterProps) {
 
   /* Typing effect */
   useEffect(() => {
+    if (reducedMotion) {
+      setDisplay(phrases[0]);
+      return;
+    }
     if (!inView) return;
 
-    let timeout: NodeJS.Timeout;
+    let cancelled = false;
 
     const type = async () => {
       phraseIndex.current = phraseIndex.current % phrases.length;
       const phrase = phrases[phraseIndex.current];
-      const words = phrase.split(" ");
+      const words = phrase.trim().split(/\s+/u);
+      const phraseCharacters = Array.from(phrase);
 
-      let current = prevWords.current.join(" ");
+      let current: string | number = prevWords.current.join(" ");
 
       if (backspaceMode === "smart") {
         let i = 0;
-        while (words[i] === prevWords.current[i]) i++;
+        while (i < words.length && i < prevWords.current.length && words[i] === prevWords.current[i]) i++;
 
         const unchanged = words.slice(0, i).join(" ");
-        const changed = prevWords.current.slice(i).join(" ");
+        const changed = Array.from(prevWords.current.slice(i).join(" "));
 
         for (let j = changed.length; j >= 0; j--) {
-          setDisplay(unchanged + (unchanged ? " " : "") + changed.slice(0, j));
+          if (cancelled) return;
+          setDisplay(unchanged + (unchanged ? " " : "") + changed.slice(0, j).join(""));
           await wait(random(20, 40));
         }
 
-        current = unchanged;
+        current = Array.from(unchanged).length;
       }
 
-      for (let i = current.length; i < phrase.length; i++) {
-        const char = phrase[i];
-        setDisplay(phrase.slice(0, i + 1));
+      for (let i = typeof current === "number" ? current : current.length; i < phraseCharacters.length; i++) {
+        if (cancelled) return;
+        const char = phraseCharacters[i];
+        setDisplay(phraseCharacters.slice(0, i + 1).join(""));
 
         if (",.—!".includes(char)) {
           await wait(350);
@@ -94,18 +107,24 @@ export default function Typewriter({ array }: TypewriterProps) {
 
       await wait(1400);
 
+      if (cancelled) return;
       phraseIndex.current = (phraseIndex.current + 1) % phrases.length;
       type();
     };
 
-    timeout = setTimeout(type, 600);
-    return () => clearTimeout(timeout);
-  }, [inView, phrases]);
+    const timeout = window.setTimeout(type, 450);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeout);
+    };
+  }, [inView, phrases, reducedMotion]);
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0 }}
+      aria-label={reducedMotion ? phrases[0] : display || phrases[0]}
+      role="text"
+      initial={reducedMotion ? false : { opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
       style={{
@@ -116,7 +135,7 @@ export default function Typewriter({ array }: TypewriterProps) {
       }}
     >
       {display}
-      <span style={{ opacity: cursor ? 1 : 0 }}>|</span>
+      <span aria-hidden="true" style={{ opacity: cursor ? 1 : 0 }}>|</span>
     </motion.div>
   );
 }

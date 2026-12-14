@@ -13,6 +13,7 @@ export default function LiquidCursor({
   viscosity = 0.15,
 }: LiquidCursorProps) {
   const text = typeof children === "string" ? children : "Liquid Cursor";
+  const characters = Array.from(text);
   const containerRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -35,6 +36,8 @@ export default function LiquidCursor({
   return (
     <div
       ref={containerRef}
+      aria-label={text}
+      role="text"
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       style={{ 
@@ -43,7 +46,7 @@ export default function LiquidCursor({
         cursor: "default",
       }}
     >
-      {text.split("").map((char, i) => (
+      {characters.map((char, i) => (
         <LiquidChar 
           key={i} 
           char={char} 
@@ -74,19 +77,20 @@ function LiquidChar({
   isHovering: boolean;
 }) {
   const distance = Math.abs(index - 5);
-  const springConfig = { stiffness: 150, damping: 20, mass: 0.5 };
+  const springConfig = { stiffness: 175, damping: 24, mass: 0.28 };
   
   const x = useSpring(
-    useTransform(mouseX, (v) => v * viscosity * (1 - distance * 0.1)),
+    useTransform(mouseX, (v) => v * viscosity * Math.max(0.35, 1 - distance * 0.045)),
     springConfig
   );
   const y = useSpring(
-    useTransform(mouseY, (v) => v * viscosity * (1 - distance * 0.1)),
+    useTransform(mouseY, (v) => v * viscosity * Math.max(0.35, 1 - distance * 0.045)),
     springConfig
   );
 
   return (
     <motion.span
+      aria-hidden="true"
       style={{ 
         x, 
         y, 
@@ -100,7 +104,6 @@ function LiquidChar({
       {char === " " ? "\\u00A0" : char}
     </motion.span>
   );
-}
-`;
+}`;
 
 export default code;

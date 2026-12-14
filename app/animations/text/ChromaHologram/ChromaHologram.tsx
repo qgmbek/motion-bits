@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { useRef } from "react";
 
 type Props = { children?: string };
@@ -20,6 +20,7 @@ function HologramChannel({ children, channel, springX, springY, isHovered }: Cha
 
   return (
     <motion.span
+      aria-hidden="true"
       style={{
         position: "absolute",
         inset: 0,
@@ -39,6 +40,7 @@ function HologramChannel({ children, channel, springX, springY, isHovered }: Cha
 }
 
 export default function ChromaHologram({ children = "Chroma Hologram" }: Props) {
+  const reducedMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
@@ -48,6 +50,7 @@ export default function ChromaHologram({ children = "Chroma Hologram" }: Props) 
   const springY = useSpring(mouseY, { stiffness: 200, damping: 25 });
 
   const handleMove = (e: React.MouseEvent) => {
+    if (reducedMotion) return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     const centerX = rect.width / 2;
@@ -82,13 +85,18 @@ export default function ChromaHologram({ children = "Chroma Hologram" }: Props) 
     >
       <motion.div
         ref={ref}
+        aria-label={children}
+        role="text"
+        tabIndex={0}
         onMouseMove={handleMove}
-        onMouseEnter={() => setIsHovered(true)}
+        onMouseEnter={() => { if (!reducedMotion) setIsHovered(true); }}
+        onFocus={() => { if (!reducedMotion) setIsHovered(true); }}
         onMouseLeave={handleLeave}
+        onBlur={handleLeave}
         style={{
           position: "relative",
           display: "inline-block",
-          cursor: "pointer",
+          cursor: reducedMotion ? "default" : "pointer",
         }}
       >
         {channels.map((channel) => (
@@ -98,10 +106,11 @@ export default function ChromaHologram({ children = "Chroma Hologram" }: Props) 
         ))}
 
         <motion.span
+          aria-hidden="true"
           style={{
             position: "relative",
             zIndex: 10,
-            fontSize: 40,
+            fontSize: "clamp(1.8rem, 6vw, 2.5rem)",
             fontWeight: 800,
             letterSpacing: "0.05em",
             color: "#ffffff",
@@ -109,7 +118,7 @@ export default function ChromaHologram({ children = "Chroma Hologram" }: Props) 
               ? "0 0 30px rgba(255, 255, 255, 0.8), 0 0 60px rgba(255, 255, 255, 0.4)"
               : "0 0 10px rgba(255, 255, 255, 0.3)",
           }}
-          animate={{
+          animate={reducedMotion ? { textShadow: "0 0 10px rgba(255, 255, 255, 0.3)" } : {
             textShadow: isHovered
               ? [
                   "0 0 30px rgba(255, 255, 255, 0.8), 0 0 60px rgba(255, 255, 255, 0.4)",
@@ -118,7 +127,7 @@ export default function ChromaHologram({ children = "Chroma Hologram" }: Props) 
                 ]
               : "0 0 10px rgba(255, 255, 255, 0.3)",
           }}
-          transition={{ duration: 2, repeat: isHovered ? Infinity : 0 }}
+          transition={reducedMotion ? undefined : { duration: 2.6, repeat: isHovered ? Infinity : 0 }}
         >
           {children}
         </motion.span>
@@ -133,6 +142,7 @@ export default function ChromaHologram({ children = "Chroma Hologram" }: Props) 
             ["--x" as string]: useTransform(springX, (v) => `${50 + v / 4}%`),
             ["--y" as string]: useTransform(springY, (v) => `${50 + v / 4}%`),
           }}
+          aria-hidden="true"
           animate={{
             opacity: isHovered ? 1 : 0,
           }}
@@ -147,11 +157,12 @@ export default function ChromaHologram({ children = "Chroma Hologram" }: Props) 
             opacity: 0,
             pointerEvents: "none",
           }}
+          aria-hidden="true"
           animate={{
             opacity: isHovered ? [0, 0.5, 0] : 0,
             scale: isHovered ? [1, 1.05, 1] : 1,
           }}
-          transition={{ duration: 2, repeat: isHovered ? Infinity : 0 }}
+          transition={{ duration: 2.6, repeat: isHovered && !reducedMotion ? Infinity : 0 }}
         />
 
         <motion.div
@@ -167,7 +178,7 @@ export default function ChromaHologram({ children = "Chroma Hologram" }: Props) 
             opacity: isHovered ? [0, 0.3, 0] : 0,
             scale: isHovered ? [1, 1.02, 1] : 1,
           }}
-          transition={{ duration: 2, repeat: isHovered ? Infinity : 0, delay: 0.5 }}
+          transition={{ duration: 2.6, repeat: isHovered && !reducedMotion ? Infinity : 0, delay: 0.5 }}
         />
       </motion.div>
     </div>

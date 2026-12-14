@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type BlueprintWireframeProps = {
   children?: ReactNode;
@@ -12,12 +12,16 @@ export default function BlueprintWireframe({
 }: BlueprintWireframeProps) {
   const text =
     typeof children === "string" ? children : "Blueprint Wireframe Text";
+  const reducedMotion = useReducedMotion();
 
   return (
     <svg
-      width="900"
+      width="100%"
       height="200"
       viewBox="0 0 900 200"
+      role="img"
+      aria-label={text}
+      preserveAspectRatio="xMidYMid meet"
       style={{ overflow: "visible" }}
     >
       <motion.text
@@ -30,17 +34,17 @@ export default function BlueprintWireframe({
         stroke="#5fb9ff"
         strokeWidth="2"
         strokeDasharray="600"
-        strokeDashoffset="600"
+        strokeDashoffset={reducedMotion ? 0 : 600}
         style={{
           filter: "drop-shadow(0 0 6px rgba(95,185,255,0.6))",
           letterSpacing: "2px",
         }}
-        initial={{ strokeDashoffset: 600 }}
-        whileInView={{ strokeDashoffset: 0 }}
+        initial={reducedMotion ? false : { strokeDashoffset: 600 }}
+        whileInView={reducedMotion ? undefined : { strokeDashoffset: 0 }}
         viewport={{ once: true }}
         transition={{
-          duration: 2,
-          ease: "easeInOut",
+          duration: 1.65,
+          ease: [0.22, 1, 0.36, 1],
         }}
       >
         {text}
@@ -53,18 +57,18 @@ export default function BlueprintWireframe({
         dominantBaseline="middle"
         fontFamily="monospace"
         fill="#e6f4ff"
-        opacity={0}
+        opacity={reducedMotion ? 1 : 0}
         style={{
           letterSpacing: "2px",
           filter: "drop-shadow(0 0 12px rgba(95,185,255,0.35))",
         }}
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
+        initial={reducedMotion ? false : { opacity: 0 }}
+        whileInView={reducedMotion ? undefined : { opacity: 1 }}
         viewport={{ once: true }}
         transition={{
-          delay: 1.9,
-          duration: 0.8,
-          ease: "easeOut",
+          delay: 1.55,
+          duration: 0.55,
+          ease: [0.22, 1, 0.36, 1],
         }}
       >
         {text}

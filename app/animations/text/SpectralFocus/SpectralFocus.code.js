@@ -1,12 +1,13 @@
 const code = `"use client";
 
 import { useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { useRef } from "react";
 
 type Props = { children?: string };
 
 export default function SpectralFocus({ children = "Spectral Focus" }: Props) {
+  const reducedMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
@@ -16,6 +17,7 @@ export default function SpectralFocus({ children = "Spectral Focus" }: Props) {
   const springY = useSpring(mouseY, { stiffness: 200, damping: 25 });
 
   const handleMove = (e: React.MouseEvent) => {
+    if (reducedMotion) return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     const centerX = rect.width / 2;
@@ -54,8 +56,13 @@ export default function SpectralFocus({ children = "Spectral Focus" }: Props) {
     >
       <motion.div
         ref={ref}
+        tabIndex={0}
+        onFocus={() => { if (!reducedMotion) setIsHovered(true); }}
+        onBlur={handleLeave}
         onMouseMove={handleMove}
-        onMouseEnter={() => setIsHovered(true)}
+        aria-label={children}
+        role="text"
+        onMouseEnter={() => { if (!reducedMotion) setIsHovered(true); }}
         onMouseLeave={handleLeave}
         style={{
           position: "relative",
@@ -79,13 +86,14 @@ export default function SpectralFocus({ children = "Spectral Focus" }: Props) {
               filter: \`blur(\${isHovered ? layer.blur : layer.blur * 2}px)\`,
               mixBlendMode: "screen",
             }}
-            animate={{
+            aria-hidden="true"
+            animate={reducedMotion ? { filter: \`blur(\${layer.blur * 2}px)\`, opacity: 0.12 } : {
               filter: isHovered
                 ? [\`blur(\${layer.blur}px)\`, \`blur(\${layer.blur / 2}px)\`, \`blur(\${layer.blur}px)\`]
                 : \`blur(\${layer.blur * 2}px)\`,
               opacity: isHovered ? [0.4, 0.6, 0.4] : 0.2,
             }}
-            transition={{ duration: 1.5, repeat: isHovered ? Infinity : 0 }}
+            transition={reducedMotion ? undefined : { duration: 1.8, repeat: isHovered ? Infinity : 0 }}
           >
             {children}
           </motion.span>
@@ -104,7 +112,8 @@ export default function SpectralFocus({ children = "Spectral Focus" }: Props) {
               ? "0 0 30px rgba(255, 255, 255, 0.8), 0 0 60px rgba(255, 255, 255, 0.4)"
               : "0 0 10px rgba(255, 255, 255, 0.3)",
           }}
-          animate={{
+          aria-hidden="true"
+          animate={reducedMotion ? { filter: "blur(0px)", textShadow: "0 0 10px rgba(255, 255, 255, 0.3)" } : {
             filter: isHovered
               ? ["blur(0px)", "blur(0.5px)", "blur(0px)"]
               : "blur(2px)",
@@ -116,7 +125,7 @@ export default function SpectralFocus({ children = "Spectral Focus" }: Props) {
                 ]
               : "0 0 10px rgba(255, 255, 255, 0.3)",
           }}
-          transition={{ duration: 2, repeat: isHovered ? Infinity : 0 }}
+          transition={reducedMotion ? undefined : { duration: 2.6, repeat: isHovered ? Infinity : 0 }}
         >
           {children}
         </motion.span>
@@ -138,7 +147,6 @@ export default function SpectralFocus({ children = "Spectral Focus" }: Props) {
       </motion.div>
     </div>
   );
-}
-`;
+}`;
 
 export default code;

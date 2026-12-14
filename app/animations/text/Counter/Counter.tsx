@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useEffect, useState } from "react";
-import { useInView } from "framer-motion";
+import { useInView, useReducedMotion } from "framer-motion";
 import { ReactNode } from "react";
 
 const AnimatedCounter = ({
@@ -14,16 +14,21 @@ const AnimatedCounter = ({
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.5 });
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
+    if (reducedMotion) {
+      setCount(end);
+      return;
+    }
     if (!isInView) return;
 
-    let startTime: number;
+    let startTime: number | null = null;
     let animationFrameId: number;
 
     const animate = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / (duration * 200), 1);
+      if (startTime === null) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
       const easeOut = 1 - Math.pow(1 - progress, 3);
 
       const newCount = Math.round(easeOut * end);
@@ -43,7 +48,7 @@ const AnimatedCounter = ({
         cancelAnimationFrame(animationFrameId);
       }
     };
-  }, [isInView, end, duration]);
+  }, [isInView, end, duration, reducedMotion]);
 
   return (
     <div ref={ref} style={{ display: "inline-block" }}>
@@ -64,5 +69,5 @@ export default function Counter({ value = 100, children }: CounterProps) {
       : typeof children === "string" && Number.isFinite(Number(children))
         ? Number(children)
         : value;
-  return <AnimatedCounter end={resolvedValue} duration={50} />;
+  return <AnimatedCounter end={resolvedValue} duration={2.2} />;
 }

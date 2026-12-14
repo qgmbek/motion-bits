@@ -1,20 +1,23 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type Props = { children?: string };
 
 export default function TextTunnel({ children = "Perspective Tunnel" }: Props) {
+  const reducedMotion = useReducedMotion();
+  const characters = Array.from(children);
   return (
-    <div style={{ perspective: 700, display: "inline-block" }}>
-      {children.split("").map((char, i) => (
+    <div aria-label={children} role="text" style={{ perspective: 700, display: "inline-block" }}>
+      {characters.map((char, i) => (
         <motion.span
           key={i}
-          style={{ display: "inline-block", transformOrigin: "50% 50%" }}
-          initial={{ z: -900, scale: .05, opacity: 0, rotateX: 65 }}
-          whileInView={{ z: 0, scale: 1, opacity: 1, rotateX: 0 }}
+          aria-hidden="true"
+          style={{ display: "inline-block", transformOrigin: "50% 50%", whiteSpace: "pre" }}
+          initial={reducedMotion ? false : { z: -420, scale: .35, opacity: 0, rotateX: 45 }}
+          whileInView={reducedMotion ? undefined : { z: 0, scale: 1, opacity: 1, rotateX: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: i * .045, duration: 1.15, ease: [0.16, 1, .3, 1] }}
+          transition={{ delay: Math.min(i * .03, .55), duration: .82, ease: [0.16, 1, .3, 1] }}
         >
           {char === " " ? "\u00A0" : char}
         </motion.span>

@@ -1,6 +1,6 @@
 const code = `"use client";
 import { ReactNode, useEffect, useMemo, useState, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 const FINAL_TEXT = "Data Stream Decode";
 const CHARS =
@@ -18,24 +18,30 @@ export default function DataStreamDecode({
     [children],
   );
   const [displayText, setDisplayText] = useState(
-    finalText.split("").map(() => ""),
+    Array.from(finalText),
   );
+  const characters = Array.from(finalText);
+  const reducedMotion = useReducedMotion();
 
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true });
 
   useEffect(() => {
+    if (reducedMotion) {
+      setDisplayText(characters);
+      return;
+    }
     if (!isInView) return;
 
-    setDisplayText(finalText.split("").map(() => ""));
+    setDisplayText(characters.map((char) => (char === " " ? " " : "")));
     let frame = 0;
     const totalFrames = 40;
     const interval = setInterval(() => {
       setDisplayText(() =>
-        finalText.split("").map((char, i) => {
+        characters.map((char, i) => {
           if (char === " ") return " ";
 
-          if (frame / totalFrames > i / finalText.length) {
+          if (frame / totalFrames > i / characters.length) {
             return char;
           }
 
@@ -48,7 +54,7 @@ export default function DataStreamDecode({
     }, 40);
 
     return () => clearInterval(interval);
-  }, [finalText, isInView]);
+  }, [finalText, isInView, reducedMotion]);
 
   return (
     <div
@@ -58,11 +64,11 @@ export default function DataStreamDecode({
       }}
     >
       <motion.h1
-        initial={{ opacity: 0 }}
+      initial={reducedMotion ? false : { opacity: 0 }}
         animate={isInView ? { opacity: 1 } : {}}
         transition={{ duration: 1 }}
         style={{
-          fontSize: "56px",
+        fontSize: "clamp(2rem, 8vw, 3.5rem)",
           fontWeight: "300",
           letterSpacing: "0.1em",
           // uncomment lines below for colors
@@ -74,6 +80,7 @@ export default function DataStreamDecode({
         {displayText.map((char, index) => (
           <motion.span
             key={index}
+            aria-hidden="true"
             animate={
               isInView
                 ? {
@@ -83,7 +90,7 @@ export default function DataStreamDecode({
             }
             transition={{
               duration: 0.8,
-              repeat: Infinity,
+              repeat: reducedMotion ? 0 : Infinity,
               repeatType: "mirror",
               delay: index * 0.03,
             }}
@@ -97,7 +104,6 @@ export default function DataStreamDecode({
       </motion.h1>
     </div>
   );
-}
-`;
+}`;
 
 export default code;

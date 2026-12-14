@@ -1,6 +1,6 @@
 const code = `"use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 
 const ASCII = "!<>-_\\\\/[]{}—=+*^?#________";
@@ -17,12 +17,16 @@ export default function ASCIIMorph({
     [children],
   );
   const [output, setOutput] = useState(text);
+  const reducedMotion = useReducedMotion();
 
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true });
 
   useEffect(() => {
-    if (!isInView) return;
+    if (!isInView || reducedMotion) {
+      setOutput(text);
+      return;
+    }
 
     setOutput(text);
     let frame = 0;
@@ -30,12 +34,11 @@ export default function ASCIIMorph({
 
     const interval = setInterval(() => {
       setOutput(
-        text
-          .split("")
+        Array.from(text)
           .map((char, i) => {
             if (char === " ") return " ";
             const progress = frame / totalFrames;
-            if (progress > i / text.length) return char;
+            if (progress > i / Array.from(text).length) return char;
             return ASCII[Math.floor(Math.random() * ASCII.length)];
           })
           .join(""),
@@ -46,14 +49,16 @@ export default function ASCIIMorph({
     }, 40);
 
     return () => clearInterval(interval);
-  }, [isInView, text]);
+  }, [isInView, reducedMotion, text]);
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, filter: "blur(8px)" }}
+      initial={reducedMotion ? false : { opacity: 0, filter: "blur(6px)" }}
       animate={isInView ? { opacity: 1, filter: "blur(0px)" } : {}}
-      transition={{ duration: 0.8, ease: "easeOut" }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      aria-label={text}
+      role="text"
       style={{
         fontFamily: "monospace",
         letterSpacing: "0.12em",
@@ -65,7 +70,6 @@ export default function ASCIIMorph({
       {output}
     </motion.div>
   );
-}
-`;
+}`;
 
 export default code;

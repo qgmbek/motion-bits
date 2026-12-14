@@ -1,36 +1,44 @@
 const code = `"use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 type Props = { children?: string };
 
 export default function FluxTypewriter({ children = "Flux Typewriter" }: Props) {
+  const reducedMotion = useReducedMotion();
+  const characters = Array.from(children);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      if (!isDeleting) {
-        if (currentIndex < children.length) {
-          setDisplayText((prev) => prev + children[currentIndex]);
-          setCurrentIndex((prev) => prev + 1);
-        } else {
-          setTimeout(() => setIsDeleting(true), 1500);
-        }
+    if (reducedMotion) {
+      setDisplayText(children);
+      setCurrentIndex(characters.length);
+      return;
+    }
+    if (!isDeleting && currentIndex >= characters.length) {
+      const timeout = window.setTimeout(() => setIsDeleting(true), 1400);
+      return () => window.clearTimeout(timeout);
+    }
+    if (isDeleting && displayText.length === 0) {
+      const timeout = window.setTimeout(() => {
+        setIsDeleting(false);
+        setCurrentIndex(0);
+      }, 350);
+      return () => window.clearTimeout(timeout);
+    }
+    const timeout = window.setTimeout(() => {
+      if (isDeleting) {
+        setDisplayText((prev) => Array.from(prev).slice(0, -1).join(""));
       } else {
-        if (displayText.length > 0) {
-          setDisplayText((prev) => prev.slice(0, -1));
-        } else {
-          setIsDeleting(false);
-          setCurrentIndex(0);
-        }
+        setDisplayText((prev) => prev + characters[currentIndex]);
+        setCurrentIndex((prev) => prev + 1);
       }
-    }, isDeleting ? 50 : 100);
-
-    return () => clearInterval(interval);
-  }, [currentIndex, isDeleting, displayText.length, children]);
+    }, isDeleting ? 48 : 82);
+    return () => window.clearTimeout(timeout);
+  }, [characters, children, currentIndex, displayText.length, isDeleting, reducedMotion]);
 
   return (
     <div
@@ -51,27 +59,27 @@ export default function FluxTypewriter({ children = "Flux Typewriter" }: Props) 
       >
         <motion.h1
           style={{
-            fontSize: 42,
+          fontSize: "clamp(1.8rem, 7vw, 2.6rem)",
             fontWeight: 800,
             letterSpacing: "0.05em",
             color: "#ffffff",
             margin: 0,
             textShadow: "0 0 30px rgba(100, 200, 255, 0.8), 0 0 60px rgba(100, 200, 255, 0.4)",
           }}
-          animate={{
+          animate={reducedMotion ? undefined : {
             textShadow: [
               "0 0 30px rgba(100, 200, 255, 0.8), 0 0 60px rgba(100, 200, 255, 0.4)",
               "0 0 50px rgba(100, 200, 255, 1), 0 0 80px rgba(100, 200, 255, 0.6)",
               "0 0 30px rgba(100, 200, 255, 0.8), 0 0 60px rgba(100, 200, 255, 0.4)",
             ],
           }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          transition={reducedMotion ? undefined : { duration: 2.8, repeat: Infinity, ease: [0.45, 0, 0.55, 1] }}
         >
           {displayText}
         </motion.h1>
 
         <AnimatePresence mode="wait">
-          {!isDeleting && currentIndex < children.length && (
+          {!isDeleting && currentIndex < characters.length && (
             <motion.span
               key="cursor"
               initial={{ opacity: 0 }}
@@ -100,11 +108,11 @@ export default function FluxTypewriter({ children = "Flux Typewriter" }: Props) 
             pointerEvents: "none",
             opacity: 0.5,
           }}
-          animate={{
+          animate={reducedMotion ? undefined : {
             scale: [1, 1.2, 1],
             opacity: [0.5, 0.8, 0.5],
           }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          transition={reducedMotion ? undefined : { duration: 2.8, repeat: Infinity, ease: [0.45, 0, 0.55, 1] }}
         />
 
         <motion.div
@@ -117,21 +125,21 @@ export default function FluxTypewriter({ children = "Flux Typewriter" }: Props) 
             background: "linear-gradient(90deg, transparent, rgba(100, 200, 255, 0.8), transparent)",
             opacity: 0.6,
           }}
-          animate={{
+          animate={reducedMotion ? undefined : {
             scaleX: [0, 1, 0],
             opacity: [0.6, 1, 0.6],
           }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          transition={reducedMotion ? undefined : { duration: 2.8, repeat: Infinity, ease: [0.45, 0, 0.55, 1] }}
         />
 
-        {displayText.split("").map((char, i) => {
-          const isLastTyped = i === displayText.length - 1;
+        {Array.from(displayText).map((char, i) => {
+          const isLastTyped = i === Array.from(displayText).length - 1;
           return (
             <motion.span
               key={i}
               style={{
                 position: "absolute",
-                fontSize: 42,
+                fontSize: "clamp(1.8rem, 7vw, 2.6rem)",
                 fontWeight: 800,
                 letterSpacing: "0.05em",
                 color: isLastTyped ? "#64c8ff" : "transparent",
@@ -152,7 +160,6 @@ export default function FluxTypewriter({ children = "Flux Typewriter" }: Props) 
       </motion.div>
     </div>
   );
-}
-`;
+}`;
 
 export default code;

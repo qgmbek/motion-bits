@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 type SeveranceProps = {
   children?: ReactNode;
@@ -12,6 +12,7 @@ export default function Severance({ children = "SEVERANCE" }: SeveranceProps) {
 
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, amount: 0.5 });
+  const reducedMotion = useReducedMotion();
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -40,7 +41,7 @@ export default function Severance({ children = "SEVERANCE" }: SeveranceProps) {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        minHeight: "100%",
+        minHeight: "8rem",
         overflow: "hidden",
         margin: 0,
       }}
@@ -52,16 +53,20 @@ export default function Severance({ children = "SEVERANCE" }: SeveranceProps) {
           justifyContent: "center",
           alignItems: "center",
           cursor: "crosshair",
-          fontSize: "88px",
+          flexWrap: "wrap",
+          fontSize: "clamp(3rem, 12vw, 5.5rem)",
           fontWeight: 600,
         }}
         variants={containerVariants}
-        initial="hidden"
-        animate={isInView ? ["visible", "severed"] : "hidden"}
+        aria-label={text}
+        role="text"
+        initial={reducedMotion ? false : "hidden"}
+        animate={reducedMotion ? "visible" : isInView ? ["visible", "severed"] : "hidden"}
       >
-        {text.split("").map((char, index) => (
+        {Array.from(text).map((char, index) => (
           <motion.div
             key={index}
+              aria-hidden="true"
             variants={wrapperVariants}
             style={{
               position: "relative",

@@ -1,7 +1,7 @@
 const code = `"use client";
 
 import { ReactNode, useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const CYBER_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
 
@@ -15,45 +15,49 @@ export default function CyberDecode({
   speed = 50,
 }: CyberDecodeProps) {
   const text = typeof children === "string" ? children : "Cyber Decode";
-  const [decodedText, setDecodedText] = useState<string[]>(text.split("").map(() => ""));
+  const characters = Array.from(text);
+  const reducedMotion = useReducedMotion();
+  const [decodedText, setDecodedText] = useState<string[]>(characters);
   const [isComplete, setIsComplete] = useState(false);
 
   useEffect(() => {
+    if (reducedMotion) {
+      setDecodedText(characters);
+      setIsComplete(true);
+      return;
+    }
+
+    setDecodedText(characters.map((char) => (char === " " ? " " : "")));
+    setIsComplete(false);
     let currentIndex = 0;
-    
-    const interval = setInterval(() => {
-      if (currentIndex >= text.length) {
-        clearInterval(interval);
+    let iterationCount = 0;
+    let iterations = 0;
+    const interval = window.setInterval(() => {
+      if (currentIndex >= characters.length) {
+        window.clearInterval(interval);
         setIsComplete(true);
         return;
       }
 
-      const iterations = 5 + Math.floor(Math.random() * 5);
-      let iterationCount = 0;
+      if (characters[currentIndex] === " ") {
+        currentIndex++;
+        return;
+      }
+      if (iterations === 0) iterations = 5 + Math.floor(Math.random() * 5);
+      const locked = iterationCount >= iterations - 1;
+      setDecodedText((prev) => prev.map((char, index) => index !== currentIndex
+        ? char
+        : locked ? characters[index] : CYBER_CHARS[Math.floor(Math.random() * CYBER_CHARS.length)]));
+      iterationCount++;
+      if (iterationCount >= iterations) {
+        currentIndex++;
+        iterationCount = 0;
+        iterations = 0;
+      }
+    }, Math.max(24, speed));
 
-      const charInterval = setInterval(() => {
-        setDecodedText((prev) => {
-          const newText = [...prev];
-          if (iterationCount < iterations - 1) {
-            newText[currentIndex] = CYBER_CHARS[Math.floor(Math.random() * CYBER_CHARS.length)];
-          } else {
-            newText[currentIndex] = text[currentIndex];
-          }
-          return newText;
-        });
-
-        iterationCount++;
-        if (iterationCount >= iterations) {
-          clearInterval(charInterval);
-          currentIndex++;
-        }
-      }, speed);
-
-      return () => clearInterval(charInterval);
-    }, speed * 6);
-
-    return () => clearInterval(interval);
-  }, [text, speed]);
+    return () => window.clearInterval(interval);
+  }, [characters.join(""), reducedMotion, speed]);
 
   return (
     <motion.div
@@ -66,28 +70,30 @@ export default function CyberDecode({
         textShadow: "0 0 10px rgba(0, 255, 0, 0.5)",
       }}
     >
+      <span aria-label={text} role="text">
       {decodedText.map((char, i) => (
         <motion.span
           key={i}
+          aria-hidden="true"
           style={{
             display: "inline-block",
             whiteSpace: "pre",
           }}
           animate={{
-            opacity: isComplete && char === text[i] ? [1, 0.7, 1] : 1,
+            opacity: isComplete && char === characters[i] ? [1, 0.7, 1] : 1,
           }}
           transition={{
             duration: 2,
-            repeat: Infinity,
+            repeat: reducedMotion || !isComplete ? 0 : Infinity,
             ease: "easeInOut",
           }}
         >
           {char === " " ? "\\u00A0" : char}
         </motion.span>
       ))}
+      </span>
     </motion.div>
   );
-}
-`;
+}`;
 
 export default code;
