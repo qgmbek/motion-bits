@@ -14,11 +14,13 @@ export default function NarrativeText({
     typeof children === "string"
       ? children
       : "Narrative Cinematic Text Animation";
-  const words = text.split(" ");
+  const words = text.trim().split(/\s+/u).filter(Boolean);
 
   return (
     <div style={{ overflow: "hidden" }}>
       <motion.div
+        aria-label={text}
+        role="text"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
@@ -26,14 +28,16 @@ export default function NarrativeText({
           hidden: {},
           visible: {
             transition: {
-              staggerChildren: 0.18,
+              staggerChildren: 0.12,
             },
           },
         }}
         style={{
           display: "flex",
+          flexWrap: "wrap",
           gap: "0.35em",
-          fontSize: "36px",
+          rowGap: "0.22em",
+          fontSize: "clamp(1.25rem, 4vw, 2.25rem)",
           fontWeight: 400,
           lineHeight: 1.1,
         }}
@@ -41,6 +45,7 @@ export default function NarrativeText({
         {words.map((word, i) => (
           <motion.span
             key={i}
+            aria-hidden="true"
             variants={{
               hidden: {
                 opacity: 0,
@@ -52,7 +57,7 @@ export default function NarrativeText({
                 y: 0,
                 filter: "blur(0px)",
                 transition: {
-                  duration: i === 0 ? 0.9 : 0.6,
+                duration: i === 0 ? 0.75 : 0.58,
                   ease: [0.22, 1, 0.36, 1],
                 },
               },

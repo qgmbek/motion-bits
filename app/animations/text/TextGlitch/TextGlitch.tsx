@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type TextGlitchProps = {
   children?: ReactNode;
@@ -11,6 +11,7 @@ export default function TextGlitch({
   children = "Text Glitch",
 }: TextGlitchProps) {
   const text = typeof children === "string" ? children : "Text Glitch";
+  const reducedMotion = useReducedMotion();
 
   return (
     <motion.div
@@ -31,7 +32,7 @@ export default function TextGlitch({
             whiteSpace: "pre",
             position: "relative",
           }}
-          animate={{
+          animate={reducedMotion ? undefined : {
             x: [0, -2, 2, -1, 1, 0],
             textShadow: [
               "none",
@@ -41,7 +42,7 @@ export default function TextGlitch({
               "none",
             ],
           }}
-          transition={{
+          transition={reducedMotion ? undefined : {
             duration: 0.3,
             repeat: Infinity,
             repeatDelay: 2,

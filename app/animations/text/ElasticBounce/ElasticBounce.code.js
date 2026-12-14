@@ -1,7 +1,7 @@
 const code = `"use client";
 
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type ElasticBounceProps = {
   children?: ReactNode;
@@ -11,6 +11,7 @@ export default function ElasticBounce({
   children = "Elastic Bounce",
 }: ElasticBounceProps) {
   const text = typeof children === "string" ? children : "Elastic Bounce";
+  const reducedMotion = useReducedMotion();
   
   return (
     <motion.div
@@ -49,9 +50,9 @@ export default function ElasticBounce({
         >
           <motion.span
             style={{ display: "inline-block" }}
-            whileInView={{ y: [0, -5, 0] }}
+            whileInView={reducedMotion ? undefined : { y: [0, -4, 0] }}
             viewport={{ once: true }}
-            transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 3 + i * 0.2, ease: "easeInOut" }}
+            transition={reducedMotion ? undefined : { duration: 1.8, repeat: Infinity, repeatDelay: 3.5 + (i % 5) * 0.2, ease: [0.45, 0, 0.55, 1] }}
           >
             {char === " " ? "\\u00A0" : char}
           </motion.span>
@@ -59,7 +60,6 @@ export default function ElasticBounce({
       ))}
     </motion.div>
   );
-}
-`;
+}`;
 
 export default code;

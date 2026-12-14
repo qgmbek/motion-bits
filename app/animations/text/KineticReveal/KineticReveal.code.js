@@ -1,7 +1,7 @@
 const code = `"use client";
 
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type KineticRevealProps = {
   children?: ReactNode;
@@ -11,8 +11,12 @@ export default function KineticText({
   children = "Kinetic Reveal",
 }: KineticRevealProps) {
   const text = typeof children === "string" ? children : "Kinetic Reveal";
+  const reducedMotion = useReducedMotion();
+  const characters = Array.from(text);
   return (
     <motion.div
+      aria-label={text}
+      role="text"
       variants={{
         hidden: {},
         show: {
@@ -29,7 +33,7 @@ export default function KineticText({
         letterSpacing: "-0.04em",
       }}
     >
-      {text.split("").map((char, i) => (
+      {characters.map((char, i) => (
         <motion.span
           key={i}
           variants={{
@@ -54,14 +58,13 @@ export default function KineticText({
             display: "inline-block",
             willChange: "transform",
           }}
-          animate={{
-            y: [0, -6, 0],
-          }}
-          transition={{
+          aria-hidden="true"
+          animate={reducedMotion ? undefined : { y: [0, -4, 0] }}
+          transition={reducedMotion ? undefined : {
             repeat: Infinity,
-            repeatDelay: 3 + i * 0.15,
-            duration: 1.6,
-            ease: "easeInOut",
+            repeatDelay: 4 + (i % 5) * 0.12,
+            duration: 1.8,
+            ease: [0.45, 0, 0.55, 1],
           }}
         >
           {char === " " ? "\\u00A0" : char}

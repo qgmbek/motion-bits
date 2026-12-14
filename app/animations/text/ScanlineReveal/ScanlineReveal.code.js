@@ -1,6 +1,6 @@
 const code = `"use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ReactNode, useMemo } from "react";
 
 type ScanlineRevealProps = {
@@ -11,6 +11,7 @@ export default function ScanlineReveal({
   children = "Scanline Reveal",
 }: ScanlineRevealProps) {
   const text = typeof children === "string" ? children : "Scanline Reveal";
+  const reducedMotion = useReducedMotion();
 
   const chars = useMemo(() => text.split(""), [text]);
 
@@ -78,8 +79,8 @@ export default function ScanlineReveal({
 
       {/* FLICKER */}
       <motion.div
-        animate={{ opacity: [0.04, 0.09, 0.05, 0.08] }}
-        transition={{
+        animate={reducedMotion ? undefined : { opacity: [0.04, 0.09, 0.05, 0.08] }}
+        transition={reducedMotion ? undefined : {
           repeat: Infinity,
           duration: 0.15,
           ease: "linear",
@@ -94,7 +95,6 @@ export default function ScanlineReveal({
       />
     </div>
   );
-}
-`;
+}`;
 
 export default code;

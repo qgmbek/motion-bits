@@ -11,6 +11,7 @@ export default function MagneticLetters({
   children = "Magnetic Letters",
 }: MagneticLettersProps) {
   const text = typeof children === "string" ? children : "Magnetic Letters";
+  const characters = Array.from(text);
   const containerRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -30,11 +31,13 @@ export default function MagneticLetters({
   return (
     <div
       ref={containerRef}
+      aria-label={text}
+      role="text"
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       style={{ display: "inline-flex", letterSpacing: "-0.02em", cursor: "default" }}
     >
-      {text.split("").map((char, i) => (
+      {characters.map((char, i) => (
         <MagneticChar key={i} char={char} mouseX={mouseX} mouseY={mouseY} index={i} />
       ))}
     </div>
@@ -52,20 +55,20 @@ function MagneticChar({
   mouseY: ReturnType<typeof useMotionValue<number>>;
   index: number;
 }) {
-  const springConfig = { stiffness: 150, damping: 15, mass: 0.1 };
-  const x = useSpring(useTransform(mouseX, (v) => v * (0.08 + (index % 5) * 0.02)), springConfig);
-  const y = useSpring(useTransform(mouseY, (v) => v * (0.08 + (index % 3) * 0.02)), springConfig);
+  const springConfig = { stiffness: 180, damping: 22, mass: 0.18 };
+  const x = useSpring(useTransform(mouseX, (v) => v * (0.035 + (index % 5) * 0.012)), springConfig);
+  const y = useSpring(useTransform(mouseY, (v) => v * (0.035 + (index % 3) * 0.012)), springConfig);
 
   return (
     <motion.span
-      style={{ x, y, display: "inline-block" }}
-      whileHover={{ scale: 1.2, color: "#a78bfa" }}
-      transition={{ type: "spring", stiffness: 400, damping: 10 }}
+      aria-hidden="true"
+      style={{ x, y, display: "inline-block", whiteSpace: "pre" }}
+      whileHover={{ scale: 1.12, color: "#c4b5fd" }}
+      transition={{ type: "spring", stiffness: 320, damping: 18 }}
     >
       {char === " " ? "\\u00A0" : char}
     </motion.span>
   );
-}
-`;
+}`;
 
 export default code;

@@ -1,7 +1,7 @@
 const code = `"use client";
 
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type HologramFlickerProps = {
   children?: ReactNode;
@@ -13,6 +13,7 @@ export default function HologramFlicker({
   color = "#00bfff",
 }: HologramFlickerProps) {
   const text = typeof children === "string" ? children : "Hologram Flicker";
+  const reducedMotion = useReducedMotion();
   
   return (
     <motion.div
@@ -42,10 +43,10 @@ export default function HologramFlicker({
           pointerEvents: "none",
           zIndex: 1,
         }}
-        animate={{
+        animate={reducedMotion ? undefined : {
           opacity: [0.3, 0.5, 0.3],
         }}
-        transition={{
+        transition={reducedMotion ? undefined : {
           duration: 0.1,
           repeat: Infinity,
           ease: "linear",
@@ -67,7 +68,7 @@ export default function HologramFlicker({
             position: "relative",
             zIndex: 2,
           }}
-          animate={{
+          animate={reducedMotion ? undefined : {
             opacity: [1, 0.8, 1, 0.9, 1, 0.85, 1],
             textShadow: [
               \`0 0 5px \${color}, 0 0 10px \${color}, 0 0 20px \${color}\`,
@@ -79,7 +80,7 @@ export default function HologramFlicker({
               \`0 0 5px \${color}, 0 0 10px \${color}, 0 0 20px \${color}\`,
             ],
           }}
-          transition={{
+          transition={reducedMotion ? undefined : {
             duration: 0.08 + (((i * 37 + 11) % 101) / 100) * 0.05,
             repeat: Infinity,
             repeatDelay: 0.5 + (((i * 53 + 17) % 101) / 100) * 1.5,
@@ -91,7 +92,6 @@ export default function HologramFlicker({
       ))}
     </motion.div>
   );
-}
-`;
+}`;
 
 export default code;

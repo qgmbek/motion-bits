@@ -1,7 +1,7 @@
 const code = `"use client";
 
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type SoftGlowPulseProps = {
   children?: ReactNode;
@@ -11,10 +11,11 @@ export default function SoftGlowPulse({
   children = "Soft Glow Pulse",
 }: SoftGlowPulseProps) {
   const text = typeof children === "string" ? children : "Soft Glow Pulse";
+  const reducedMotion = useReducedMotion();
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.96 }}
-      whileInView={{
+      whileInView={reducedMotion ? { opacity: 1 } : {
         opacity: [0.6, 1, 0.8],
         textShadow: [
           "0 0 20px rgba(0,255,200,0.25)",
@@ -23,7 +24,7 @@ export default function SoftGlowPulse({
         ],
       }}
       viewport={{ once: true }}
-      transition={{
+      transition={reducedMotion ? undefined : {
         duration: 3.5,
         ease: "easeInOut",
         repeat: Infinity,
@@ -38,7 +39,6 @@ export default function SoftGlowPulse({
       {text}
     </motion.div>
   );
-}
-`;
+}`;
 
 export default code;

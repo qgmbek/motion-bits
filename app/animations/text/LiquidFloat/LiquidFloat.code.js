@@ -1,7 +1,7 @@
 const code = `"use client";
 
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type LiquidFloatProps = {
   children?: ReactNode;
@@ -11,6 +11,7 @@ export default function LiquidFloat({
   children = "Liquid Float",
 }: LiquidFloatProps) {
   const text = typeof children === "string" ? children : "Liquid Float";
+  const reducedMotion = useReducedMotion();
   
   return (
     <motion.div
@@ -49,9 +50,9 @@ export default function LiquidFloat({
         >
           <motion.span
             style={{ display: "inline-block" }}
-            whileInView={{ y: [0, -3, 0], rotate: [0, 1, 0] }}
+            whileInView={reducedMotion ? undefined : { y: [0, -3, 0], rotate: [0, 0.7, 0] }}
             viewport={{ once: true }}
-            transition={{
+            transition={reducedMotion ? undefined : {
               duration: 2 + ((i * 53 + 17) % 101) / 100,
               repeat: Infinity,
               repeatDelay: 1 + ((i * 29 + 23) % 101) / 100,
@@ -64,7 +65,6 @@ export default function LiquidFloat({
       ))}
     </motion.div>
   );
-}
-`;
+}`;
 
 export default code;

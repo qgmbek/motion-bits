@@ -11,14 +11,17 @@ export default function TextSlide({
   children = "Text Slide",
 }: TextSlideProps) {
   const text = typeof children === "string" ? children : "Text Slide";
+  const characters = Array.from(text);
 
   return (
     <motion.div
+      aria-label={text}
+      role="text"
       variants={{
         hidden: {},
         show: {
           transition: {
-            staggerChildren: 0.05,
+            staggerChildren: 0.032,
           },
         },
       }}
@@ -30,21 +33,24 @@ export default function TextSlide({
         display: "inline-block",
       }}
     >
-      {text.split("").map((char, i) => (
+      {characters.map((char, i) => (
         <motion.span
           key={i}
           variants={{
             hidden: {
-              x: -100,
+              x: -28,
+              y: 8,
+              filter: "blur(4px)",
               opacity: 0,
             },
             show: {
               x: 0,
+              y: 0,
+              filter: "blur(0px)",
               opacity: 1,
               transition: {
-                type: "spring",
-                damping: 20,
-                stiffness: 300,
+                duration: 0.55,
+                ease: [0.22, 1, 0.36, 1],
               },
             },
           }}
@@ -52,13 +58,13 @@ export default function TextSlide({
             display: "inline-block",
             whiteSpace: "pre",
           }}
+          aria-hidden="true"
         >
-          {char === " " ? "\u00A0" : char}
+          {char === " " ? "\\u00A0" : char}
         </motion.span>
       ))}
     </motion.div>
   );
-}
-`;
+}`;
 
 export default code;

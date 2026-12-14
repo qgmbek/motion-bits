@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type ShimmerTextProps = {
   children?: ReactNode;
@@ -10,10 +10,11 @@ type ShimmerTextProps = {
 export default function ShimmerText({
   children = "Shimmer Text",
 }: ShimmerTextProps) {
+  const reducedMotion = useReducedMotion();
   return (
     <motion.span
-      animate={{ backgroundPosition: ["200% center", "-200% center"] }}
-      transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+      animate={reducedMotion ? undefined : { backgroundPosition: ["200% center", "-200% center"] }}
+      transition={reducedMotion ? undefined : { duration: 3.6, repeat: Infinity, ease: "linear" }}
       style={{
         display: "inline-block",
         backgroundImage:

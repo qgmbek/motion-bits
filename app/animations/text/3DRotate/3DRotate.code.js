@@ -1,7 +1,7 @@
 const code = `"use client";
 
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type ThreeDRotateProps = {
   children?: ReactNode;
@@ -13,6 +13,7 @@ export default function ThreeDRotate({
   perspective = 1000,
 }: ThreeDRotateProps) {
   const text = typeof children === "string" ? children : "3D Rotate";
+  const reducedMotion = useReducedMotion();
   
   return (
     <motion.div
@@ -53,9 +54,9 @@ export default function ThreeDRotate({
         >
           <motion.span
             style={{ display: "inline-block", transformStyle: "preserve-3d" }}
-            whileInView={{ rotateY: [0, 5, 0, -5, 0] }}
+            whileInView={reducedMotion ? undefined : { rotateY: [0, 4, 0, -4, 0] }}
             viewport={{ once: true }}
-            transition={{ duration: 3, repeat: Infinity, repeatDelay: 2, ease: "easeInOut" }}
+            transition={reducedMotion ? undefined : { duration: 3.5, repeat: Infinity, repeatDelay: 2.5, ease: [0.45, 0, 0.55, 1] }}
           >
             {char === " " ? "\\u00A0" : char}
           </motion.span>
@@ -63,7 +64,6 @@ export default function ThreeDRotate({
       ))}
     </motion.div>
   );
-}
-`;
+}`;
 
 export default code;

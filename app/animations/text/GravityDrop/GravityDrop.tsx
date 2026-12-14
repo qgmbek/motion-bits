@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type GravityDropProps = {
   children?: ReactNode;
@@ -11,6 +11,8 @@ export default function GravityDrop({
   children = "Gravity Drop",
 }: GravityDropProps) {
   const text = typeof children === "string" ? children : "Gravity Drop";
+  const reducedMotion = useReducedMotion();
+  const characters = Array.from(text);
   return (
     <div
       style={{
@@ -19,8 +21,10 @@ export default function GravityDrop({
       }}
     >
       <motion.div
-        initial="hidden"
-        whileInView="visible"
+        aria-label={text}
+        role="text"
+        initial={reducedMotion ? false : "hidden"}
+        whileInView={reducedMotion ? undefined : "visible"}
         viewport={{ once: true }}
         variants={{
           visible: {
@@ -31,7 +35,7 @@ export default function GravityDrop({
           },
         }}
       >
-        {text.split("").map((char, i) => (
+        {characters.map((char, i) => (
           <motion.span
             key={i}
             variants={{
@@ -54,6 +58,7 @@ export default function GravityDrop({
               display: "inline-block",
               marginRight: char === " " ? "0.35em" : "0",
             }}
+            aria-hidden="true"
           >
             {char}
           </motion.span>

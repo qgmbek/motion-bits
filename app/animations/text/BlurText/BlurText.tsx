@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type BlurTextProps = {
   children?: ReactNode;
@@ -15,14 +15,15 @@ export default function BlurText({
   children = "Blur Text Animation",
   playing,
 }: BlurTextProps) {
+  const reducedMotion = useReducedMotion();
   return (
     <motion.div
-      initial={playing === false ? false : hidden}
-      whileInView={playing === undefined ? visible : undefined}
-      animate={playing !== undefined ? visible : undefined}
+      initial={playing === false || reducedMotion ? false : hidden}
+      whileInView={playing === undefined && !reducedMotion ? visible : undefined}
+      animate={playing !== undefined && !reducedMotion ? visible : undefined}
       viewport={{ once: true }}
       transition={{
-        duration: 1.4,
+        duration: 0.95,
         ease: [0.16, 1, 0.3, 1],
       }}
       style={{

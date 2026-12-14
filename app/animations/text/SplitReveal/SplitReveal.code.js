@@ -11,21 +11,26 @@ export default function SplitReveal({
   children = "Split Reveal",
 }: SplitRevealProps) {
   const text = typeof children === "string" ? children : "Split Reveal";
+  const characters = Array.from(text);
 
   return (
     <motion.div
+      aria-label={text}
+      role="text"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
       style={{
-        gap: "0.04em",
+        display: "inline-block",
+        lineHeight: 1.15,
       }}
     >
-      {text.split("").map((char, i) => (
+      {characters.map((char, i) => (
         <span
           key={i}
+          aria-hidden="true"
           style={{
-            overflow: "hidden",
+            overflow: "clip",
             display: "inline-block",
           }}
         >
@@ -42,9 +47,9 @@ export default function SplitReveal({
               },
             }}
             transition={{
-              duration: 0.2,
+              duration: 0.62,
               ease: [0.22, 1, 0.36, 1],
-              delay: i * 0.02,
+              delay: Math.min(i * 0.028, 0.7),
             }}
           >
             {char === " " ? "\\u00A0" : char}
@@ -53,7 +58,6 @@ export default function SplitReveal({
       ))}
     </motion.div>
   );
-}
-`;
+}`;
 
 export default code;

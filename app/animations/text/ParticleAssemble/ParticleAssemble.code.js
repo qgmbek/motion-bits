@@ -1,7 +1,7 @@
 const code = `"use client";
 
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type ParticleAssembleProps = {
   children?: ReactNode;
@@ -12,6 +12,7 @@ export default function ParticleAssemble({
   children = "Particle Assemble",
 }: ParticleAssembleProps) {
   const text = typeof children === "string" ? children : "Particle Assemble";
+  const reducedMotion = useReducedMotion();
   
   return (
     <motion.div
@@ -52,9 +53,9 @@ export default function ParticleAssemble({
         >
           <motion.span
             style={{ display: "inline-block" }}
-            whileInView={{ scale: [1, 1.02, 1] }}
+            whileInView={reducedMotion ? undefined : { scale: [1, 1.02, 1] }}
             viewport={{ once: true }}
-            transition={{ duration: 2, repeat: Infinity, repeatDelay: 2, ease: "easeInOut" }}
+            transition={reducedMotion ? undefined : { duration: 2.4, repeat: Infinity, repeatDelay: 2.5, ease: [0.45, 0, 0.55, 1] }}
           >
             {char === " " ? "\\u00A0" : char}
           </motion.span>
@@ -62,7 +63,6 @@ export default function ParticleAssemble({
       ))}
     </motion.div>
   );
-}
-`;
+}`;
 
 export default code;

@@ -25,8 +25,11 @@ export default function OnHoverSwap({
 
   return (
     <motion.div
+      aria-label={\`\${from}. Hover or focus to switch to \${to}.\`}
+      role="text"
       initial="rest"
       whileHover="hover"
+      whileFocus="hover"
       style={{
         display: "inline-flex",
         fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
@@ -52,13 +55,11 @@ export default function OnHoverSwap({
             {/* FROMs */}
             <motion.span
               variants={{
-                rest: { opacity: 1 },
-                hover: { opacity: 0 },
+                rest: { opacity: 1, y: 0, filter: "blur(0px)" },
+                hover: { opacity: 0, y: -7, filter: "blur(2px)" },
               }}
-              transition={{
-                duration: 0.25,
-                ease: "easeInOut",
-              }}
+              aria-hidden="true"
+              transition={{ duration: 0.32, delay: i * 0.012, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 position: "absolute",
                 inset: 0,
@@ -73,13 +74,10 @@ export default function OnHoverSwap({
             {/* TO */}
             <motion.span
               variants={{
-                rest: { opacity: 0 },
-                hover: { opacity: 1 },
+                rest: { opacity: 0, y: 7, filter: "blur(2px)" },
+                hover: { opacity: 1, y: 0, filter: "blur(0px)" },
               }}
-              transition={{
-                duration: 0.25,
-                ease: "easeInOut",
-              }}
+              transition={{ duration: 0.32, delay: i * 0.012, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 position: "absolute",
                 inset: 0,
@@ -87,6 +85,7 @@ export default function OnHoverSwap({
                 alignItems: "center",
                 justifyContent: "center",
               }}
+              aria-hidden="true"
             >
               {toChar}
             </motion.span>
@@ -95,7 +94,6 @@ export default function OnHoverSwap({
       })}
     </motion.div>
   );
-}
-`;
+}`;
 
 export default code;

@@ -1,7 +1,7 @@
 const code = `"use client";
 
 import { ReactNode, useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 type BreathingTypeProps = {
   children?: ReactNode;
@@ -12,11 +12,18 @@ export default function BreathingType({
   children = "Breathing Type",
   typeSpeed = 100,
 }: BreathingTypeProps) {
+  const reducedMotion = useReducedMotion();
   const text = typeof children === "string" ? children : "Breathing Type";
-  const [displayedText, setDisplayedText] = useState("");
+  const [displayedText, setDisplayedText] = useState(reducedMotion ? text : "");
   const [isComplete, setIsComplete] = useState(false);
 
   useEffect(() => {
+    if (reducedMotion) {
+      setDisplayedText(text);
+      setIsComplete(true);
+      return;
+    }
+
     let index = 0;
     const interval = setInterval(() => {
       if (index < text.length) {
@@ -29,7 +36,7 @@ export default function BreathingType({
     }, typeSpeed);
 
     return () => clearInterval(interval);
-  }, [text, typeSpeed]);
+  }, [reducedMotion, text, typeSpeed]);
 
   return (
     <motion.div
@@ -52,12 +59,12 @@ export default function BreathingType({
               opacity: 0,
               y: 10,
             }}
-            animate={{
+          animate={reducedMotion ? { opacity: 1, y: 0, scale: 1 } : {
               opacity: 1,
               y: 0,
               scale: isComplete ? [1, 1.03, 1] : 1,
             }}
-            transition={{
+          transition={reducedMotion ? undefined : {
               duration: 0.3,
               scale: {
                 duration: 2,
@@ -74,10 +81,10 @@ export default function BreathingType({
       
       {/* Cursor */}
       <motion.span
-        animate={{
+        animate={reducedMotion ? { opacity: 1 } : {
           opacity: [1, 0, 1],
         }}
-        transition={{
+        transition={reducedMotion ? undefined : {
           duration: 0.8,
           repeat: Infinity,
           ease: "easeInOut",
@@ -93,7 +100,6 @@ export default function BreathingType({
       />
     </motion.div>
   );
-}
-`;
+}`;
 
 export default code;
