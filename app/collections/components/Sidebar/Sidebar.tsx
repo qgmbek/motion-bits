@@ -73,7 +73,11 @@ function ComponentList({ currentSlug, onNavigate, query, onSearch, onClose, visi
         {matches.length === 0 && <p className={styles.empty} role="status">No matching components.</p>}
         {matches.map(({ id, title, Icon, items }) => (
           <div key={id} className={styles.group}>
-            <h3><Icon size={14} aria-hidden="true" /> {title}</h3>
+            <h3>
+              <Icon size={14} aria-hidden="true" />
+              <span>{title}</span>
+              <span className={styles.count} aria-label={`${items.length} animations`}>{items.length}</span>
+            </h3>
             <ul>
               {items.map(({ slug, name }) => (
                 <li key={slug}>

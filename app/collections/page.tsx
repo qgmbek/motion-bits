@@ -52,7 +52,7 @@ export default function CollectionsPage() {
         <Sidebar currentSlug={currentSlug} onNavigate={selectAnimation} />
         <section className={styles.workspace} aria-labelledby="component-name">
           <div className={styles.heading}>
-            <div key={currentSlug} data-reveal="wipe right" data-reveal-detail data-intro>
+            <div key={currentSlug} className={styles.headingCopy} data-reveal="wipe right" data-reveal-detail data-intro>
               <p className={styles.category} data-reveal="fade down" data-reveal-detail>
                 {CategoryIcon && <CategoryIcon size={14} aria-hidden="true" />}
                 {category?.title}<CutGem className={styles.categoryGem} />
@@ -70,7 +70,7 @@ export default function CollectionsPage() {
               </button>
             </div>
           </div>
-          <div id="component-view" data-cursor-quiet>
+          <div id="component-view" className={styles.componentView} data-cursor-quiet>
             {tab === "demo" ? (
               <div className={styles.preview} data-reveal="wipe down" data-intro data-reveal-step="1">
                 <div className={styles.previewJewels} aria-hidden="true">

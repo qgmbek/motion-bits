@@ -44,7 +44,7 @@
   font: 600 .8125rem var(--font-manrope), sans-serif;
 }
 
-.search input:focus-visible { outline: none; }
+.search:focus-within input:focus-visible { outline: none; }
 .search input::placeholder { color: #9a999d; opacity: 1; }
 
 .list {
@@ -68,6 +68,16 @@
   color: var(--muted);
   font-size: .75rem;
   font-weight: 750;
+}
+
+.count {
+  margin-left: auto;
+  min-width: 1.35rem;
+  color: #d2d0cb;
+  font-size: .6875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  text-align: center;
 }
 
 .group ul { display: grid; gap: .125rem; list-style: none; }
@@ -171,9 +181,12 @@
   to { opacity: 1; translate: 0 0; }
 }
 
-@media (max-width: 52rem) {
+@media (max-width: 72rem) {
   .sidebar { display: none; }
   .mobileToggle { display: flex; }
+}
+
+@media (max-width: 52rem) {
   .group button { min-height: 2.625rem; }
   .search input { min-height: 2.625rem; font-size: 1rem; }
 }
