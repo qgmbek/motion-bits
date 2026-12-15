@@ -63,6 +63,7 @@ export default function PrismaticShift({ children = "Prismatic" }: Props) {
   return (
     <motion.div
       ref={ref}
+      data-demo-action-hint="Move your pointer to shift the colors"
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       whileHover="hover"
@@ -107,7 +108,6 @@ export default function PrismaticShift({ children = "Prismatic" }: Props) {
       />
     </motion.div>
   );
-}
-`;
+}`;
 
 export default code;

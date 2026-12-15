@@ -33,6 +33,7 @@ export default function MagneticLetters({
       ref={containerRef}
       aria-label={text}
       role="text"
+      data-demo-action-hint="Move your pointer across the letters"
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       style={{ display: "inline-flex", letterSpacing: "-0.02em", cursor: "default" }}

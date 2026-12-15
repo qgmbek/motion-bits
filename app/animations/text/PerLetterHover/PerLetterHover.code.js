@@ -14,7 +14,7 @@ export default function PerLetterHover({
   const characters = Array.from(text);
 
   return (
-    <div aria-label={text} role="text">
+    <div aria-label={text} role="text" data-demo-action-hint="Hover over a letter">
       {characters.map((char, i) => (
         <motion.span
           key={i}

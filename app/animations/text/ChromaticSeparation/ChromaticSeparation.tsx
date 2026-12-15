@@ -6,7 +6,7 @@ type Props = { children?: string };
 
 export default function ChromaticSeparation({ children = "Chromatic" }: Props) {
   return (
-    <motion.div whileHover="hover" style={{ position: "relative", display: "inline-block" }}>
+    <motion.div data-demo-action-hint="Hover to split the color layers" whileHover="hover" style={{ position: "relative", display: "inline-block" }}>
       {[
         { c: "#ff3158", x: -4 },
         { c: "#36e7ff", x: 4 },

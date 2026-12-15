@@ -27,6 +27,7 @@ export default function OnHoverSwap({
     <motion.div
       aria-label={`${from}. Hover or focus to switch to ${to}.`}
       role="text"
+      data-demo-action-hint="Hover or focus to swap the text"
       initial="rest"
       whileHover="hover"
       whileFocus="hover"

@@ -177,6 +177,21 @@
 :where(.demoFrame button) { color: inherit; max-inline-size: 100%; }
 .demoFrame > img { object-fit: contain; }
 
+.actionHint {
+  position: absolute;
+  inset-inline: var(--frame-padding);
+  bottom: var(--frame-padding);
+  margin: 0;
+  color: var(--muted);
+  opacity: .5;
+  font-size: clamp(.55rem, 1.2cqw, .75rem);
+  line-height: 1.4;
+  letter-spacing: .12em;
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
 .code { display: grid; gap: 1rem; min-width: 0; }
 
 .codeHint { color: var(--muted); font-size: 1rem; line-height: 1.65; overflow-wrap: anywhere; }

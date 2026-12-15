@@ -11,7 +11,7 @@ export default function PerWordHover({ children = "Per Word Hover" }: PerWordHov
   const words = text.trim().split(/\s+/u).filter(Boolean);
 
   return (
-    <div aria-label={text} role="text" style={{ display: "inline-flex", flexWrap: "wrap", columnGap: "0.32em", rowGap: "0.12em" }}>
+    <div aria-label={text} role="text" data-demo-action-hint="Hover over a word" style={{ display: "inline-flex", flexWrap: "wrap", columnGap: "0.32em", rowGap: "0.12em" }}>
       {words.map((word, wi) => (
         <motion.span
           key={wi}
