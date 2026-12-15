@@ -3,8 +3,9 @@
   flex-direction: column;
   min-width: 0;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: .875rem;
+  box-shadow: 0 18px 42px -34px #000, inset 0 1px rgb(255 255 255 / 4%);
 }
 
 .sidebar {
@@ -13,7 +14,7 @@
   height: clamp(23rem, calc(100svh - 8.5rem), 55rem);
 }
 
-.head { padding: .875rem; border-bottom: 1px solid var(--line); }
+.head { padding: .875rem; border-bottom: 1px solid var(--line-strong); }
 .titleRow { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .75rem; }
 .titleRow h2 { display: flex; align-items: center; gap: .35rem; font-size: .95rem; font-weight: 750; letter-spacing: -.015em; }
 .titleGem { width: .6rem; height: .6rem; opacity: .58; filter: drop-shadow(0 1px 2px #0008); }
@@ -24,14 +25,14 @@
   align-items: center;
   gap: .5rem;
   padding-inline: .65rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: .45rem;
-  background: #101115;
-  color: var(--muted);
+  background: #10151d;
+  color: #c1cad7;
 }
 
 .search svg, .group svg, .mobileToggle svg { flex-shrink: 0; }
-.search:focus-within { border-color: var(--accent); color: var(--accent); }
+.search:focus-within { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
 
 .search input {
   width: 100%;
@@ -39,20 +40,20 @@
   min-height: 2.25rem;
   border: 0;
   background: transparent;
-  color: #f0eee8;
+  color: #f2f5fa;
   color-scheme: dark;
   font: 600 .8125rem var(--font-manrope), sans-serif;
 }
 
 .search:focus-within input:focus-visible { outline: none; }
-.search input::placeholder { color: #9a999d; opacity: 1; }
+.search input::placeholder { color: #aab4c2; opacity: 1; }
 
 .list {
   flex: 1;
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  scrollbar-color: #3d3e44 transparent;
+  scrollbar-color: #586477 transparent;
   scrollbar-width: thin;
   padding: .4rem .625rem .75rem;
 }
@@ -65,7 +66,7 @@
   align-items: center;
   gap: .45rem;
   padding: .4rem .5rem;
-  color: var(--muted);
+  color: #c0c8d4;
   font-size: .75rem;
   font-weight: 750;
 }
@@ -73,7 +74,7 @@
 .count {
   margin-left: auto;
   min-width: 1.35rem;
-  color: #d2d0cb;
+  color: #e0e5ed;
   font-size: .6875rem;
   font-variant-numeric: tabular-nums;
   line-height: 1.35;
@@ -90,20 +91,20 @@
   border: 0;
   border-radius: .375rem;
   background: transparent;
-  color: #bdbcc1;
+  color: #d0d5df;
   font: 600 .8125rem var(--font-manrope), sans-serif;
   text-align: left;
   overflow-wrap: anywhere;
   transition: background-color 150ms ease, color 150ms ease;
 }
 
-.group button:hover { background: #212228; color: #f0eee8; }
+.group button:hover { background: #252e3a; color: #fff; }
 .group button:focus-visible { outline-offset: -2px; }
 .group button[aria-current="true"] {
   position: relative;
-  background: color-mix(in srgb, var(--accent) 9%, #1a1b20);
+  background: color-mix(in srgb, var(--accent) 15%, #1c222c);
   box-shadow: inset 2px 0 var(--accent);
-  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) 70%, #fff);
   padding-right: 1.35rem;
 }
 
@@ -113,7 +114,7 @@
   right: .55rem;
   width: .4rem;
   height: .4rem;
-  border: 1px solid #f0f1dda8;
+  border: 1px solid #f4f7ff;
   background: linear-gradient(135deg, #ffffff, var(--accent) 38%, #829278 72%, #e6eadc);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 45%, transparent));
@@ -145,16 +146,16 @@
   gap: .55rem;
   min-height: 2.75rem;
   padding-inline: .75rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: .5rem;
-  background: var(--surface);
-  color: #f0eee8;
+  background: var(--surface-raised);
+  color: #f4f6fa;
   font: 650 .85rem var(--font-manrope), sans-serif;
 }
 
 .mobileToggle svg:last-child { margin-left: auto; color: var(--muted); }
 .closeButton { display: inline-grid; min-width: 2.75rem; padding: 0; place-items: center; }
-.mobileToggle:hover, .closeButton:hover { background: #212228; }
+.mobileToggle:hover, .closeButton:hover { background: #2a3442; }
 
 @media (prefers-reduced-motion: no-preference) {
   .drawer[open] {

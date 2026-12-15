@@ -1,8 +1,9 @@
 .block {
   min-width: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: .875rem;
   background: var(--surface);
+  box-shadow: 0 18px 42px -34px #000, inset 0 1px rgb(255 255 255 / 4%);
 }
 
 .toolbar {
@@ -13,12 +14,12 @@
   gap: .5rem 1rem;
   min-height: 3rem;
   padding: .25rem .875rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-strong);
 }
 
-.toolbar h2 { color: #dbd9d2; font-size: .8125rem; font-weight: 700; }
+.toolbar h2 { color: #eef1f6; font-size: .8125rem; font-weight: 700; }
 .copyControl { display: flex; align-items: center; gap: .5rem; }
-.status { color: var(--muted); font-size: .75rem; }
+.status { color: #b5bfcd; font-size: .75rem; }
 
 .copy {
   display: inline-flex;
@@ -29,18 +30,18 @@
   border: 0;
   border-radius: .4rem;
   background: transparent;
-  color: var(--muted);
+  color: #c0c8d4;
   font: 650 .8125rem var(--font-manrope), sans-serif;
 }
 
-.copy:hover { background: #25272c; color: #f0eee8; }
+.copy:hover { background: #28313e; color: #fff; }
 
 .source {
   max-height: clamp(19rem, 61svh, 40rem);
   overflow: auto;
   border-radius: 0 0 .875rem .875rem;
-  background: #101115;
-  scrollbar-color: #41424a transparent;
+  background: #10151d;
+  scrollbar-color: #586477 transparent;
   scrollbar-width: thin;
 }
 
@@ -51,7 +52,7 @@
   min-width: 100%;
   padding: 1rem 1.125rem;
   background: transparent !important;
-  color: #dddedf;
+  color: #e7ebf2;
   font: .8125rem/1.72 ui-monospace, Consolas, monospace;
   tab-size: 2;
 }
@@ -68,7 +69,7 @@
   display: inline-block;
   width: 3ch;
   margin-right: 1.5ch;
-  color: #83838b;
+  color: #9da8b8;
   text-align: right;
   user-select: none;
   content: counter(code-line) / "";
